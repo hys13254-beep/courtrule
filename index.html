@@ -1,0 +1,3037 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="코트룰 — 배드민턴·테니스·탁구·피클볼 4종목 코트를 직접 눌러 보며 인/아웃, 서브 위치, 점수 규칙을 한눈에 익히는 한국어 시각적 스포츠 룰 가이드. 모든 계산은 기기 안에서만 이루어지고 외부로 전송되지 않습니다.">
+<title>코트룰 — 4종목 시각적 룰 가이드 | 배드민턴·테니스·탁구·피클볼 인/아웃 코트</title>
+<style>
+/* ── 로컬 OFL 글꼴 subset (fonts/ 상대경로 · 외부 CDN 없음) ─────────── */
+@font-face{font-family:'Jua';src:url('fonts/Jua-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'RuleSans';src:url('fonts/NotoSansKR-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'RuleSans';src:url('fonts/NotoSansKR-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'RuleSans';src:url('fonts/NotoSansKR-ExtraBold.woff2') format('woff2');font-weight:800;font-display:swap}
+
+:root{
+  --text:#EAF6F0;
+  --mute:#9DBBAE;
+  --mute2:#7C9C8E;
+  --card:rgba(255,255,255,.055);
+  --card-line:rgba(255,255,255,.10);
+  --r:20px;
+  --shadow:0 18px 40px -22px rgba(0,0,0,.9);
+  --coral:#FF6F5E;
+  --amber:#FFC24A;
+  --line:#E8F6EF;
+}
+/* ── 종목별 포인트 컬러 ─────────────────────────────────────────── */
+body[data-sport="badminton"]{
+  --bg:#07211A; --floor:#072219;
+  --accent:#C8FF6A; --accent-deep:#9BE83C; --accent-ink:#08251C; --sel:#0E3B2C;
+  --court-hi:#22795C; --court-mid:#1E6B52; --court-lo:#164A3A; --ball:#FFC24A;
+  --glow-a:rgba(200,255,106,.10); --glow-b:rgba(30,107,82,.55); --glow-c:rgba(30,107,82,.35);
+}
+body[data-sport="tennis"]{
+  --bg:#0A1733; --floor:#07112A;
+  --accent:#EAF26B; --accent-deep:#C9D93A; --accent-ink:#1E2408; --sel:#152A54;
+  --court-hi:#2A8368; --court-mid:#1F6B57; --court-lo:#164C40; --ball:#EAF26B;
+  --glow-a:rgba(234,242,107,.10); --glow-b:rgba(31,107,87,.55); --glow-c:rgba(31,107,87,.35);
+}
+body[data-sport="tabletennis"]{
+  --bg:#061A2C; --floor:#04121F;
+  --accent:#5CCBFF; --accent-deep:#2FA8E6; --accent-ink:#04202E; --sel:#0B2C44;
+  --court-hi:#1E6395; --court-mid:#17527D; --court-lo:#0F3B5C; --ball:#FF9A3D;
+  --glow-a:rgba(92,203,255,.10); --glow-b:rgba(23,82,125,.60); --glow-c:rgba(23,82,125,.35);
+}
+body[data-sport="pickleball"]{
+  --bg:#04272B; --floor:#031B1E;
+  --accent:#FFD24A; --accent-deep:#F2B81F; --accent-ink:#2A2100; --sel:#0B3338;
+  --court-hi:#12707A; --court-mid:#0E5C63; --court-lo:#0A434A; --ball:#EDFF5C;
+  --glow-a:rgba(255,210,74,.10); --glow-b:rgba(14,92,99,.60); --glow-c:rgba(14,92,99,.35);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'RuleSans','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(900px 520px at 108% -8%, var(--glow-a) 0%, rgba(0,0,0,0) 62%),
+    radial-gradient(760px 460px at 92% 8%, var(--glow-b) 0%, rgba(0,0,0,0) 60%),
+    radial-gradient(700px 520px at -10% 104%, var(--glow-c) 0%, rgba(0,0,0,0) 62%),
+    var(--bg);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.55;
+  transition:background-color .25s;
+}
+button{font-family:inherit;color:inherit}
+[hidden]{display:none !important}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{margin:0;line-height:1.25;letter-spacing:-.02em}
+
+/* ── 히어로 ───────────────────────────────────────────────────── */
+.hero{padding:22px 0 12px}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.brand{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.mark{flex:none;width:46px;height:46px;border-radius:14px;background:linear-gradient(150deg,var(--accent),var(--accent-deep));display:grid;place-items:center;box-shadow:0 10px 22px -12px color-mix(in srgb,var(--accent) 90%, transparent)}
+.mark svg{width:27px;height:27px;display:block}
+.logo-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 5px}
+.logo-word{font-family:'Jua','RuleSans',sans-serif;font-size:22px;color:#fff;letter-spacing:-.01em;line-height:1}
+.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--accent);margin:0}
+.hero h1{font-family:'Jua','RuleSans',sans-serif;font-weight:400;font-size:clamp(23px,4.2vw,34px);color:#fff}
+.hero h1 em{font-style:normal;color:var(--accent);position:relative}
+.hero-sub{margin:7px 0 0;font-size:13.5px;font-weight:800;color:#CFE6DA}
+.proto{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--accent-ink);background:var(--accent);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.lede{margin:12px 0 0;color:var(--mute);font-size:14px;max-width:66ch}
+.lede b{color:#DCEFE6}
+.hero-facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0}
+.hero-facts li{font-size:12px;font-weight:700;color:#CFE6DA;background:rgba(255,255,255,.06);border:1px solid var(--card-line);border-radius:999px;padding:5px 11px}
+.hero-facts b{color:var(--accent);font-weight:800}
+
+/* ── 상단 고정 내비: 종목 전환 + 하위 탭 ───────────────────────── */
+.topnav{position:sticky;top:0;z-index:30;background:color-mix(in srgb, var(--bg) 86%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07)}
+.sports-inner{display:flex;gap:8px;padding-top:10px;padding-bottom:2px;overflow-x:auto;scrollbar-width:none}
+.sports-inner::-webkit-scrollbar{display:none}
+.sport{
+  flex:1 1 0;min-width:110px;appearance:none;cursor:pointer;border:1px solid var(--card-line);
+  background:rgba(255,255,255,.045);border-radius:14px;padding:9px 8px;
+  font-size:13.5px;font-weight:800;color:#C6DED3;display:flex;align-items:center;justify-content:center;gap:6px;
+  white-space:nowrap;transition:background .15s,border-color .15s,color .15s,transform .12s;
+}
+.sport:hover{background:rgba(255,255,255,.09)}
+.sport:active{transform:translateY(1px)}
+.sport .dot{width:8px;height:8px;border-radius:50%;background:var(--sc);box-shadow:0 0 10px var(--sc);flex:none}
+.sport.is-active{background:var(--sc);border-color:var(--sc);color:#08130E}
+.sport.is-active .dot{background:#08130E;box-shadow:none}
+.tabs{background:transparent;border-bottom:0}
+.tabs-inner{display:flex;gap:8px;padding-top:8px;padding-bottom:9px;overflow-x:auto;scrollbar-width:none}
+.tabs-inner::-webkit-scrollbar{display:none}
+.tab{
+  flex:1 1 0;min-width:104px;appearance:none;cursor:pointer;border:1px solid var(--card-line);
+  background:rgba(255,255,255,.04);border-radius:14px;padding:9px 8px;
+  font-size:13px;font-weight:800;color:#C6DED3;text-align:center;white-space:nowrap;
+  transition:background .15s,border-color .15s,color .15s,transform .12s;
+}
+.tab:hover{background:rgba(255,255,255,.08)}
+.tab:active{transform:translateY(1px)}
+.tab.is-active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 10px 24px -14px color-mix(in srgb,var(--accent) 95%, transparent)}
+.tab .n{font-family:'Jua',sans-serif;margin-right:2px}
+
+/* ── 섹션 공통 ───────────────────────────────────────────────── */
+main{padding:24px 0 40px}
+.panel-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.panel-title h2{font-family:'Jua','RuleSans',sans-serif;font-weight:400;font-size:clamp(20px,3.2vw,26px)}
+.panel-title span{font-size:12px;color:var(--mute2);font-weight:700}
+.panel-sub{color:var(--mute);font-size:13.5px;margin:0 0 16px;max-width:70ch}
+.panel-sub b{color:#DCEFE6}
+
+.card{background:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border:1px solid var(--card-line);border-radius:var(--r);box-shadow:var(--shadow)}
+.stack{display:flex;flex-direction:column;gap:14px}
+
+/* ── 컨트롤(세그먼트) ─────────────────────────────────────────── */
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+.seg button{
+  appearance:none;border:0;background:transparent;cursor:pointer;border-radius:10px;
+  padding:8px 13px;font-size:13px;font-weight:800;color:#B7D2C6;transition:background .14s,color .14s;
+}
+.seg button:hover{color:#fff}
+.seg button[aria-pressed="true"]{background:var(--sel);color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 35%, transparent)}
+.ctrl-row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.ctrl{display:flex;flex-direction:column;gap:6px}
+.ctrl-label{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--mute2);text-transform:uppercase}
+
+/* ── 판정 코트 탭 ─────────────────────────────────────────────── */
+#tab-court .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;
+  grid-template-areas:"ctl" "court" "verd" "pres" "side"}
+#tab-court .ctl-card{grid-area:ctl}
+#tab-court .court-card{grid-area:court}
+#tab-court .verdict{grid-area:verd}
+#tab-court .preset-card{grid-area:pres}
+#tab-court .side-card{grid-area:side}
+@media (min-width:900px){
+  #tab-court .layout{
+    grid-template-columns:336px minmax(0,624px);
+    grid-template-areas:"ctl court" "verd court" "pres court" "side court";
+    justify-content:center;align-items:start;
+  }
+  #tab-court .verdict{margin-top:0;min-height:0}
+}
+.court-card{padding:14px}
+.ctl-card{padding:12px 13px}
+.criteria{
+  display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:#CBE4D7;font-weight:700;
+  background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:8px 10px;margin-bottom:0;
+}
+.criteria b{color:var(--accent);font-weight:800}
+.criteria .dot{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.3)}
+.court-box{position:relative;border-radius:16px;overflow:hidden;background:var(--floor)}
+.court-box svg{display:block;width:100%;height:auto;touch-action:manipulation;cursor:crosshair}
+.court-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:11.5px;color:var(--mute2);font-weight:700}
+.court-foot .tip{color:#CFE6DA}
+
+/* SVG 내부 텍스트 */
+.court-box text{font-family:'RuleSans',sans-serif;font-weight:800;fill:rgba(255,255,255,.80);pointer-events:none;user-select:none;paint-order:stroke;stroke:rgba(4,21,15,.55);stroke-width:4.5;stroke-linejoin:round}
+.serve-court-card text{font-family:'RuleSans',sans-serif;font-weight:800;paint-order:stroke;stroke:rgba(4,21,15,.35);stroke-width:3;stroke-linejoin:round}
+.court-box text.dim{fill:rgba(255,255,255,.42)}
+.court-box text.dark{fill:rgba(4,21,15,.72)}
+.court-box .netLabel{fill:color-mix(in srgb,var(--accent) 90%, transparent);font-size:24px;letter-spacing:.04em}
+.court-box .hatchText{fill:rgba(255,140,120,.9);font-size:20px;font-weight:800}
+.court-box .hatchText.ok{fill:color-mix(in srgb,var(--accent) 85%, transparent)}
+
+/* 판정 카드 */
+.verdict{padding:14px 15px;border-radius:var(--r);border:1px solid var(--card-line);background:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.02));box-shadow:var(--shadow);min-height:150px;display:flex;flex-direction:column;justify-content:center}
+.verdict.idle{color:var(--mute)}
+.verdict-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.badge{
+  font-family:'Jua','RuleSans',sans-serif;font-size:30px;line-height:1;padding:9px 16px 11px;border-radius:14px;letter-spacing:.02em;
+  background:rgba(255,255,255,.08);color:#fff;
+}
+.verdict.in .badge{background:var(--accent);color:var(--accent-ink);box-shadow:0 12px 26px -16px color-mix(in srgb,var(--accent) 95%, transparent)}
+.verdict.out .badge{background:var(--coral);color:#2A0B06;box-shadow:0 12px 26px -16px rgba(255,111,94,.9)}
+.verdict .headline{font-size:15px;font-weight:800;color:#fff;flex:1 1 240px}
+.verdict .why{margin:8px 0 0;color:#D6EAE0;font-size:13px}
+.verdict .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chip{font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;background:rgba(255,255,255,.07);color:#BED8CC;border:1px solid rgba(255,255,255,.09)}
+.chip.law{color:var(--amber);border-color:rgba(255,194,74,.32);background:rgba(255,194,74,.09)}
+.chip.ln{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%, transparent);background:color-mix(in srgb,var(--accent) 12%, transparent)}
+
+/* 프리셋 */
+.preset-card{padding:12px 13px}
+.preset-card h3{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.04em;margin:0 0 9px}
+.presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.preset{
+  appearance:none;cursor:pointer;text-align:left;border-radius:13px;padding:10px 11px;
+  border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.045);
+  font-size:12.5px;font-weight:800;color:#DDEFE6;transition:background .14s,border-color .14s,transform .12s;
+}
+.preset:hover{background:color-mix(in srgb,var(--accent) 10%, transparent);border-color:color-mix(in srgb,var(--accent) 38%, transparent)}
+.preset:active{transform:translateY(1px)}
+.preset small{display:block;font-size:10.5px;font-weight:700;color:var(--mute2);margin-top:2px}
+
+/* 사이드 요약 */
+.side-card{padding:14px 15px}
+.side-card h3{font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.04em;margin-bottom:9px}
+.legend{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:7px}
+.legend li{display:flex;gap:8px;align-items:center;font-size:12px;color:#C9E1D5;font-weight:700}
+.sw{width:16px;height:12px;border-radius:3px;flex:none;border:1px solid rgba(255,255,255,.22)}
+.sw.in{background:color-mix(in srgb,var(--accent) 55%, transparent);border-color:color-mix(in srgb,var(--accent) 90%, transparent)}
+.sw.out{background:repeating-linear-gradient(45deg,rgba(255,111,94,.55) 0 3px,rgba(255,111,94,.12) 3px 6px);border-color:rgba(255,111,94,.6)}
+table.ref{width:100%;border-collapse:collapse;font-size:11.5px}
+table.ref th,table.ref td{padding:6px 4px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+table.ref th{color:var(--mute2);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;font-weight:800}
+table.ref td.now{color:var(--accent);font-weight:800}
+table.ref tr.now td{background:color-mix(in srgb,var(--accent) 7%, transparent)}
+
+/* ── 서브 탭 ─────────────────────────────────────────────────── */
+#tab-serve .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:900px){
+  #tab-serve .layout{grid-template-columns:340px minmax(0,1fr);align-items:start}
+}
+.score-card{padding:14px}
+.score-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.score-row:last-of-type{border-bottom:0}
+.score-row .who{font-size:13px;font-weight:800;color:#D8EDE3}
+.score-row .who small{display:block;font-size:10.5px;color:var(--mute2);font-weight:700}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{
+  width:34px;height:34px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);
+  cursor:pointer;font-size:18px;font-weight:800;line-height:1;color:#E9F7F0;display:grid;place-items:center;
+}
+.stepper button:hover{background:color-mix(in srgb,var(--accent) 14%, transparent);border-color:color-mix(in srgb,var(--accent) 40%, transparent)}
+.stepper .val{font-family:'Jua',sans-serif;font-size:26px;min-width:52px;text-align:center;color:#fff}
+.parity{font-size:11px;font-weight:800;border-radius:999px;padding:3px 8px;background:color-mix(in srgb,var(--accent) 14%, transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 30%, transparent)}
+.serve-callout{margin-top:12px;padding:12px 13px;border-radius:14px;background:color-mix(in srgb,var(--accent) 9%, transparent);border:1px solid color-mix(in srgb,var(--accent) 28%, transparent);font-size:13px;font-weight:800;color:#EAFFD9;line-height:1.5}
+.serve-callout b{color:var(--accent);font-family:'Jua',sans-serif;font-weight:400;font-size:16px}
+.serve-note{margin-top:10px;font-size:12px;color:var(--mute);line-height:1.55}
+.serve-note b{color:#DCEFE6}
+.call-big{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.08)}
+.call-big .num{font-family:'Jua',sans-serif;font-size:30px;line-height:1;color:var(--accent)}
+.call-big .num.dim{color:#fff}
+.call-big .lbl{font-size:11.5px;color:var(--mute);font-weight:700;line-height:1.45}
+.call-big .lbl b{color:#EAFFD9}
+.serve-court-card{padding:12px;max-width:470px;width:100%;justify-self:center}
+#tab-serve .layout .rule-card{padding:13px 14px}
+.serve-box{max-width:440px;margin:0 auto;border-radius:16px;overflow:hidden;background:var(--floor)}
+.serve-box svg{display:block;width:100%;height:auto}
+.serve-legend{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-size:11.5px;font-weight:700;color:var(--mute);margin-top:10px}
+.serve-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+
+.rules-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
+@media (min-width:760px){.rules-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rule-card{padding:15px 16px}
+.rule-card h3{font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.rule-card h3 .k{font-family:'Jua',sans-serif;font-size:12px;color:var(--accent-ink);background:var(--accent);border-radius:999px;padding:2px 8px}
+.rule-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:13px;color:#D3E8DC}
+.rule-list li{display:flex;gap:9px;align-items:flex-start}
+.rule-list li b{color:#fff;font-weight:800}
+.rule-list .b{flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:8px}
+.rule-list .b.amber{background:var(--amber)}
+.small-note{font-size:11.5px;color:var(--mute2);margin:10px 0 0;line-height:1.55}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.pill{font-size:11px;font-weight:800;border-radius:999px;padding:4px 9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#C9E1D5;cursor:pointer}
+.pill.is-on{background:color-mix(in srgb,var(--accent) 18%, transparent);border-color:color-mix(in srgb,var(--accent) 55%, transparent);color:var(--accent)}
+.pill.amber{color:var(--amber);border-color:rgba(255,194,74,.32);background:rgba(255,194,74,.1)}
+
+/* ── 퀴즈 ─────────────────────────────────────────────────────── */
+.quiz-card{padding:16px;max-width:760px;margin:0 auto}
+.quiz-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.quiz-head .qnum{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--mute2)}
+.quiz-head .score{font-size:11.5px;font-weight:800;color:var(--accent)}
+.progress{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:18px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent-deep),var(--accent));border-radius:999px;transition:width .28s ease}
+.q-text{font-size:clamp(16px,2.4vw,19px);font-weight:800;color:#fff;line-height:1.45;margin:0 0 14px;word-break:keep-all}
+.q-sub{font-size:12.5px;color:var(--mute);margin:-8px 0 14px;font-weight:700}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{
+  appearance:none;cursor:pointer;text-align:left;width:100%;border-radius:14px;padding:13px 14px;
+  border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.045);
+  font-size:14px;font-weight:800;color:#E4F3EB;transition:background .14s,border-color .14s,transform .12s;
+  display:flex;gap:10px;align-items:flex-start;line-height:1.45;
+}
+.opt:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 10%, transparent);border-color:color-mix(in srgb,var(--accent) 36%, transparent)}
+.opt:active:not(:disabled){transform:translateY(1px)}
+.opt .mk{flex:none;width:22px;height:22px;border-radius:7px;border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;font-size:11px;font-weight:800;color:#B9D6C9}
+.opt:disabled{cursor:default;opacity:.92}
+.opt.correct{border-color:color-mix(in srgb,var(--accent) 75%, transparent);background:color-mix(in srgb,var(--accent) 16%, transparent)}
+.opt.correct .mk{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt.wrong{border-color:rgba(255,111,94,.72);background:rgba(255,111,94,.14)}
+.opt.wrong .mk{background:var(--coral);border-color:var(--coral);color:#2A0B06}
+.explain{margin-top:12px;padding:13px 14px;border-radius:14px;background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.09);font-size:13px;color:#D9EDE2;line-height:1.6}
+.explain .flag{font-weight:800;font-size:13.5px;display:block;margin-bottom:5px}
+.explain .flag.ok{color:var(--accent)}
+.explain .flag.no{color:var(--coral)}
+.explain .law{display:inline-block;margin-top:7px;font-size:11px;font-weight:800;color:var(--amber);background:rgba(255,194,74,.1);border:1px solid rgba(255,194,74,.3);border-radius:999px;padding:3px 9px}
+.quiz-foot{display:flex;justify-content:flex-end;margin-top:12px}
+.btn{
+  appearance:none;cursor:pointer;border:0;border-radius:13px;padding:12px 20px;font-size:14px;font-weight:800;
+  background:var(--accent);color:var(--accent-ink);box-shadow:0 12px 26px -16px color-mix(in srgb,var(--accent) 90%, transparent);
+}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:rgba(255,255,255,.08);color:#DDEFE6;box-shadow:none;border:1px solid rgba(255,255,255,.14)}
+.result{text-align:center;padding:8px 4px 4px}
+.result .big{font-family:'Jua',sans-serif;font-size:46px;color:var(--accent);line-height:1}
+.result .msg{font-size:15px;font-weight:800;color:#fff;margin-top:8px}
+.result .sub{font-size:12.5px;color:var(--mute);margin-top:6px}
+.result .row{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+
+/* ── 푸터 ─────────────────────────────────────────────────────── */
+footer{border-top:1px solid rgba(255,255,255,.07);padding:20px 0 34px;margin-top:12px}
+footer p{font-size:11.5px;color:var(--mute2);margin:0 0 6px;line-height:1.6}
+footer b{color:#B9D6C9}
+
+@media (max-width:560px){
+  .hero{padding:12px 0 8px}
+  .hero h1{font-size:21px}
+  .hero-sub{font-size:12px;margin-top:5px}
+  .lede{font-size:12.5px;margin-top:8px;line-height:1.5}
+  .hero-facts{gap:5px;margin-top:8px}
+  .hero-facts li{font-size:10px;padding:3px 8px}
+  .eyebrow{font-size:10px;letter-spacing:.04em}
+  .logo-word{font-size:18px}
+  .mark{width:36px;height:36px;border-radius:11px}
+  .mark svg{width:21px;height:21px}
+  .proto{font-size:9px;padding:3px 7px}
+  .panel-title{margin-bottom:2px;gap:6px}
+  .panel-title h2{font-size:18px}
+  .panel-title span{font-size:10.5px}
+  .panel-sub{font-size:12px;margin-bottom:10px;line-height:1.5}
+  main{padding:14px 0 30px}
+  .seg button{padding:7px 10px;font-size:12px}
+  .sports-inner{padding-top:7px;gap:6px}
+  .sport{padding:8px 6px;font-size:12px;min-width:88px}
+  .tabs-inner{padding-top:6px;padding-bottom:7px;gap:6px}
+  .tab{padding:8px 6px;font-size:12px;min-width:96px}
+  .criteria{font-size:11px;padding:7px 9px}
+  .court-card{padding:10px}
+  .verdict{min-height:0;padding:12px}
+  .badge{font-size:26px;padding:7px 13px 9px}
+  .verdict .headline{font-size:14px}
+  .verdict .why{font-size:12.5px}
+  .call-big .num{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body data-sport="badminton">
+
+<!-- 종목별 공·마커 심볼 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="shuttle" viewBox="-26 -50 52 56">
+    <path d="M-9,-5 L-20,-42 Q0,-48 20,-42 L9,-5 Z" fill="#F6FCF9" opacity=".95"/>
+    <path d="M-9,-5 L-20,-42 M0,-4 L0,-45 M9,-5 L20,-42" stroke="#9DC4B4" stroke-width="1.4" fill="none"/>
+    <circle cx="0" cy="0" r="10" fill="#FFC24A" stroke="#08251C" stroke-width="2.2"/>
+  </symbol>
+  <symbol id="tennisball" viewBox="-20 -20 40 40">
+    <circle cx="0" cy="0" r="16" fill="#EAF26B" stroke="#1E2408" stroke-width="2.2"/>
+    <path d="M-13 -10 Q-3 0 -13 10" fill="none" stroke="#FFFFFF" stroke-width="2.4" opacity=".9"/>
+    <path d="M13 -10 Q3 0 13 10" fill="none" stroke="#FFFFFF" stroke-width="2.4" opacity=".9"/>
+  </symbol>
+  <symbol id="pingball" viewBox="-20 -20 40 40">
+    <circle cx="0" cy="0" r="15" fill="#FF9A3D" stroke="#2A1603" stroke-width="2.2"/>
+    <circle cx="-5" cy="-5" r="4.2" fill="#FFFFFF" opacity=".38"/>
+  </symbol>
+  <symbol id="pickleball" viewBox="-20 -20 40 40">
+    <circle cx="0" cy="0" r="16" fill="#EDFF5C" stroke="#1D2A05" stroke-width="2.2"/>
+    <circle cx="-6" cy="-5" r="2.2" fill="#1D2A05" opacity=".55"/>
+    <circle cx="4" cy="-7" r="2.2" fill="#1D2A05" opacity=".55"/>
+    <circle cx="0" cy="1" r="2.2" fill="#1D2A05" opacity=".55"/>
+    <circle cx="8" cy="2" r="2.2" fill="#1D2A05" opacity=".55"/>
+    <circle cx="-8" cy="4" r="2.2" fill="#1D2A05" opacity=".55"/>
+    <circle cx="-1" cy="9" r="2.2" fill="#1D2A05" opacity=".55"/>
+  </symbol>
+  <symbol id="footmark" viewBox="-20 -20 40 40">
+    <ellipse cx="0" cy="5" rx="9" ry="12" fill="#FFD24A" stroke="#2A2100" stroke-width="2.2"/>
+    <ellipse cx="-6.4" cy="-12" rx="3.4" ry="4.2" fill="#FFD24A" stroke="#2A2100" stroke-width="1.6"/>
+    <ellipse cx="0" cy="-14" rx="3.6" ry="4.6" fill="#FFD24A" stroke="#2A2100" stroke-width="1.6"/>
+    <ellipse cx="6.4" cy="-12" rx="3.4" ry="4.2" fill="#FFD24A" stroke="#2A2100" stroke-width="1.6"/>
+  </symbol>
+</defs></svg>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4.5" width="18" height="15" rx="3" stroke="#0A2A1E" stroke-width="1.8"/><path d="M3 12h18M12 4.5v15" stroke="#0A2A1E" stroke-width="1.4" opacity=".55"/><circle cx="16.2" cy="15.8" r="2.3" fill="#0A2A1E"/></svg>
+        </span>
+        <div>
+          <p class="logo-line"><span class="logo-word">코트룰</span><span class="eyebrow">COURTRULE · 시각적 스포츠 룰 가이드</span></p>
+          <h1>공이 어디에 떨어지면 <em>인</em>일까요?</h1>
+        </div>
+      </div>
+      <span class="proto">4종목 · 2026-12-26</span>
+    </div>
+    <p class="hero-sub">누르면 바로 아는 4종목 시각적 룰 가이드 — 🏸 배드민턴 · 🎾 테니스 · 🏓 탁구 · 🟡 피클볼</p>
+    <p class="lede">규정집 문장 대신 코트를 직접 눌러 보세요. 떨어진 자리를 누르면 <b>인 / 아웃</b>과 <b>이유</b>가 바로 나옵니다.</p>
+    <ul class="hero-facts">
+      <li>공식 규정 <b>2026-12-26 기준</b></li>
+      <li>4종목 · <b>자체 SVG 도면</b></li>
+      <li>외부 전송 <b>0건</b></li>
+      <li>100% 한국어</li>
+    </ul>
+  </div>
+</header>
+
+<div class="topnav">
+  <nav class="sports" aria-label="종목 선택">
+    <div class="wrap sports-inner" role="tablist" aria-label="종목">
+      <button class="sport is-active" type="button" role="tab" data-sport="badminton" aria-selected="true" style="--sc:#C8FF6A"><i class="dot"></i>🏸 배드민턴</button>
+      <button class="sport" type="button" role="tab" data-sport="tennis" aria-selected="false" style="--sc:#EAF26B"><i class="dot"></i>🎾 테니스</button>
+      <button class="sport" type="button" role="tab" data-sport="tabletennis" aria-selected="false" style="--sc:#5CCBFF"><i class="dot"></i>🏓 탁구</button>
+      <button class="sport" type="button" role="tab" data-sport="pickleball" aria-selected="false" style="--sc:#FFD24A"><i class="dot"></i>🟡 피클볼</button>
+    </div>
+  </nav>
+  <nav class="tabs" aria-label="가이드 탭">
+    <div class="wrap tabs-inner" role="tablist">
+      <button class="tab is-active" role="tab" id="tabbtn-court" aria-controls="tab-court" aria-selected="true"><span class="n">📍</span> 인/아웃 코트</button>
+      <button class="tab" role="tab" id="tabbtn-serve" aria-controls="tab-serve" aria-selected="false"><span class="n">🔄</span> 서브·점수</button>
+      <button class="tab" role="tab" id="tabbtn-quiz" aria-controls="tab-quiz" aria-selected="false"><span class="n">❓</span> 5문제 퀴즈</button>
+    </div>
+  </nav>
+</div>
+
+<main class="wrap">
+
+  <!-- ═══ 1. 인/아웃 판정 코트 ═══ -->
+  <section id="tab-court" role="tabpanel" aria-labelledby="tabbtn-court">
+    <div class="panel-title"><h2 id="courtTitle"></h2><span id="courtTag"></span></div>
+    <p class="panel-sub" id="courtSub"></p>
+
+    <div class="layout">
+      <!-- 컨트롤 -->
+      <div class="card ctl-card">
+        <div class="ctrl-row" id="sportControls"></div>
+        <div class="criteria" id="criteria" aria-live="polite" style="margin:10px 0 0"></div>
+      </div>
+
+      <!-- 코트 -->
+      <div class="card court-card">
+        <div class="court-box">
+          <svg id="courtHalf" role="img" aria-label="상대 코트 도해. 코트를 누르면 인/아웃을 판정합니다." tabindex="0"></svg>
+        </div>
+        <div class="court-foot">
+          <span id="courtFoot"></span>
+          <span class="tip">초록 = 인 / 빗금 = 아웃</span>
+        </div>
+      </div>
+
+      <!-- 판정 -->
+      <div class="verdict idle" id="verdict" aria-live="polite">
+        <div class="verdict-head"><span class="badge">?</span><span class="headline">코트 안 아무 곳이나 눌러 보세요</span></div>
+        <p class="why">떨어진 자리를 누르면 그 자리의 판정과 이유가 바로 나옵니다.</p>
+      </div>
+
+      <!-- 프리셋 -->
+      <div class="card preset-card">
+        <h3>헷갈리는 자리 바로 가기</h3>
+        <div class="presets" id="presets" aria-label="헷갈리는 자리 바로 가기"></div>
+      </div>
+
+      <!-- 요약 -->
+      <aside class="card side-card">
+        <h3>이렇게 읽어요</h3>
+        <ul class="legend" id="legend"></ul>
+        <h3 id="refTitle" style="margin-top:4px"></h3>
+        <table class="ref" id="refTable">
+          <thead><tr id="refHead"></tr></thead>
+          <tbody id="refBody"></tbody>
+        </table>
+        <p class="small-note" id="sideNote"></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ═══ 2. 서브 위치 & 점수 ═══ -->
+  <section id="tab-serve" role="tabpanel" aria-labelledby="tabbtn-serve" hidden>
+    <div class="panel-title"><h2 id="serveTitle"></h2><span id="serveTag"></span></div>
+    <p class="panel-sub" id="serveSub"></p>
+    <div id="serveBody"></div>
+  </section>
+
+  <!-- ═══ 3. 퀴즈 ═══ -->
+  <section id="tab-quiz" role="tabpanel" aria-labelledby="tabbtn-quiz" hidden>
+    <div class="panel-title"><h2 id="quizTitle"></h2><span>정답을 고르면 바로 해설</span></div>
+    <p class="panel-sub" id="quizSub"></p>
+
+    <div class="card quiz-card">
+      <div class="quiz-head">
+        <span class="qnum" id="qNum">문제 1 / 5</span>
+        <span class="score" id="qScore">0점</span>
+      </div>
+      <div class="progress"><i id="qBar"></i></div>
+      <div id="quizBody"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p><b>코트룰 (CourtRule) · 2026-12-26 기준 검증</b> — 누르면 바로 아는 4종목(배드민턴·테니스·탁구·피클볼) 시각적 스포츠 룰 가이드.</p>
+  <p>규칙 근거: <span id="footRule"></span>. 코트·테이블 도면은 공개된 공식 수치로 <b>직접 그린 SVG</b>이며, BWF·ITF·ITTF·USA Pickleball 및 각국 협회와 제휴하거나 승인받은 서비스가 아닙니다. 협회 로고·공식 이미지는 사용하지 않았습니다.</p>
+  <p>입력값은 어디에도 저장·전송되지 않고 브라우저 안에서만 계산됩니다. 인터넷 연결 없이 열어도 그대로 동작합니다.</p>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ══════════════════════════════════════════════════════════════
+     0. 공통 도우미
+     ══════════════════════════════════════════════════════════════ */
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+  function el(name, attrs, text){
+    const n = document.createElementNS(NS, name);
+    if (attrs) for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const n1 = v => (Math.round(v * 10) / 10).toFixed(1);
+  const n2 = v => (Math.round(v * 100) / 100).toFixed(2);
+  function cssv(name){ return getComputedStyle(document.body).getPropertyValue(name).trim(); }
+  function hexA(hex, a){
+    let h = hex.replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+  }
+  function accA(a){ return hexA(cssv('--accent'), a); }
+
+  const SPORTS = {};
+  let sportId = 'badminton';
+  let tabName = 'court';
+  const svgHalf = $('#courtHalf');
+
+  function currentSport(){ return SPORTS[sportId]; }
+
+  /* 코트 클릭 → 미터 좌표 → 판정 */
+  function onCourtClick(e){
+    const c = currentSport().court;
+    const box = svgHalf.getBoundingClientRect();
+    const vb = svgHalf.viewBox.baseVal;
+    if (!vb || !vb.width) return;
+    const x = vb.x + ((e.clientX - box.left) / box.width) * vb.width;
+    const y = vb.y + ((e.clientY - box.top) / box.height) * vb.height;
+    const xm = x / c.U, ym = y / c.U;
+    const b = c.clickBounds;
+    if (xm < b.x0 || xm > b.x1 || ym < b.y0 || ym > b.y1) return;
+    place(xm, ym);
+  }
+
+  function place(xm, ym){
+    const c = currentSport().court;
+    c.state.pt = {xm, ym};
+    c.zones(svgHalf, c.state);
+    drawMark(xm, ym);
+    renderVerdict(c.judge(c.state, xm, ym));
+  }
+
+  function drawMark(xm, ym){
+    const c = currentSport().court;
+    const marks = $('#marks', svgHalf);
+    if (!marks) return;
+    marks.innerHTML = '';
+    const cx = xm * c.U, cy = ym * c.U;
+    const acc = cssv('--accent');
+    const ring = el('circle', {cx, cy, r:16, fill:'none', stroke:acc, 'stroke-width':3, opacity:.9});
+    marks.appendChild(ring);
+    const symId = c.ball === 'shuttle' ? 'shuttle' : c.ball;
+    if (c.ball === 'shuttle'){
+      const use = el('use', {href:'#shuttle', x:cx - 15, y:cy - 30, width:30, height:33, filter:'url(#glow)'});
+      use.setAttribute('xlink:href', '#shuttle');
+      marks.appendChild(use);
+    } else {
+      const use = el('use', {href:'#' + symId, x:cx - 17, y:cy - 17, width:34, height:34, filter:'url(#glow)'});
+      use.setAttribute('xlink:href', '#' + symId);
+      marks.appendChild(use);
+    }
+    const cross = el('g', {stroke:accA(.85), 'stroke-width':2, opacity:.9});
+    cross.appendChild(el('line', {x1:cx - 11, y1:cy, x2:cx - 5, y2:cy}));
+    cross.appendChild(el('line', {x1:cx + 5, y1:cy, x2:cx + 11, y2:cy}));
+    cross.appendChild(el('line', {x1:cx, y1:cy - 11, x2:cx, y2:cy - 5}));
+    cross.appendChild(el('line', {x1:cx, y1:cy + 5, x2:cx, y2:cy + 11}));
+    marks.appendChild(cross);
+    marks.appendChild(el('circle', {cx, cy, r:4.5, fill:cssv('--ball') || '#FFC24A', stroke:'#08251C', 'stroke-width':1.6}));
+  }
+
+  function renderVerdict(v){
+    const c = currentSport().court, st = c.state;
+    const box = $('#verdict');
+    box.className = 'verdict ' + (v.cls || (v.ok ? 'in' : 'out'));
+    const badge = v.badge || (v.ok ? 'IN!' : 'OUT!');
+    const lineTxt = v.line ? (v.lineTxt || c.lineTxt || '라인 위 = 인') : '';
+    box.innerHTML =
+      '<div class="verdict-head"><span class="badge">' + badge + '</span>' +
+      '<span class="headline">' + v.headline + '</span></div>' +
+      '<p class="why">' + v.why + '</p>' +
+      '<div class="meta"><span class="chip">' + c.labelOf(st) + '</span>' +
+      (v.line ? '<span class="chip ln">' + lineTxt + '</span>' : '') +
+      '<span class="chip">' + c.posTxt(st, st.pt.xm, st.pt.ym) + '</span>' +
+      '<span class="chip law">' + v.law + '</span></div>';
+  }
+
+  function resetVerdict(){
+    const c = currentSport().court;
+    const box = $('#verdict');
+    box.className = 'verdict idle';
+    box.innerHTML = '<div class="verdict-head"><span class="badge">?</span><span class="headline">' + c.idle.headline + '</span></div>' +
+      '<p class="why">' + c.idle.why + '</p>';
+  }
+
+  function renderZones(){
+    const c = currentSport().court;
+    c.zones(svgHalf, c.state);
+  }
+
+  function renderCourtControls(){
+    const c = currentSport().court, st = c.state;
+    $('#sportControls').innerHTML = c.controls.map(cg => {
+      if (cg.show && !cg.show(st)) return '';
+      return '<div class="ctrl" data-ctrl="' + cg.key + '"><span class="ctrl-label">' + cg.label + '</span>' +
+        '<div class="seg" role="group" aria-label="' + cg.label + '">' +
+        cg.opts.map(o => '<button type="button" data-k="' + cg.key + '" data-v="' + o.v + '" aria-pressed="' + (st[cg.key] === o.v) + '">' + o.t + '</button>').join('') +
+        '</div></div>';
+    }).join('');
+  }
+
+  function renderCriteria(){
+    const c = currentSport().court, st = c.state;
+    $('#criteria').innerHTML = c.criteria(st);
+    if (c.refRows){
+      const key = c.refKey ? c.refKey(st) : null;
+      $$('#refBody tr[data-row]').forEach(tr => tr.classList.toggle('now', tr.getAttribute('data-row') === key));
+    }
+  }
+
+  function renderPresets(){
+    const c = currentSport().court;
+    $('#presets').innerHTML = c.presets.map((p, i) =>
+      '<button class="preset" type="button" data-i="' + i + '">' + p.t + '<small>' + p.s + '</small></button>').join('');
+  }
+
+  function renderSide(){
+    const c = currentSport().court;
+    $('#legend').innerHTML = c.legend.map(l =>
+      '<li><i class="' + l.cls + '"' + (l.style ? ' style="' + l.style + '"' : '') + '></i> ' + l.t + '</li>').join('');
+    $('#refTitle').textContent = c.refTitle || '';
+    $('#refHead').innerHTML = (c.refHead || []).map(h => '<th>' + h + '</th>').join('');
+    $('#refBody').innerHTML = (c.refRows || []).map(r =>
+      '<tr data-row="' + r.key + '">' + r.cells.map((cl, i) => '<td' + (i === 0 ? '' : ' class="cell"') + '>' + cl + '</td>').join('') + '</tr>').join('');
+    $('#sideNote').innerHTML = c.sideNote || '';
+  }
+
+  function refreshCourt(){
+    const c = currentSport().court, st = c.state;
+    renderCourtControls();
+    renderCriteria();
+    c.zones(svgHalf, st);
+    if (st.pt){
+      drawMark(st.pt.xm, st.pt.ym);
+      renderVerdict(c.judge(st, st.pt.xm, st.pt.ym));
+    } else {
+      resetVerdict();
+    }
+  }
+
+  $('#sportControls').addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]');
+    if (!b) return;
+    const c = currentSport().court;
+    c.state[b.dataset.k] = b.dataset.v;
+    refreshCourt();
+  });
+
+  $('#presets').addEventListener('click', e => {
+    const b = e.target.closest('.preset[data-i]');
+    if (!b) return;
+    const c = currentSport().court;
+    const p = c.presets[+b.dataset.i];
+    place(p.xm, p.ym);
+    if (window.innerWidth < 620){
+      const v = $('#verdict');
+      const top = v.getBoundingClientRect().top + window.pageYOffset - 118;
+      window.scrollTo({top, behavior:'smooth'});
+    }
+  });
+
+  /* ── 서브 탭 ─────────────────────────────────────────────── */
+  function mountServe(){
+    const sp = currentSport();
+    $('#serveBody').innerHTML = sp.serve.html();
+    if (sp.serve.draw) sp.serve.draw();
+  }
+  $('#serveBody').addEventListener('click', e => {
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    const sp = currentSport();
+    if (sp.serve.act) sp.serve.act(b.dataset.act, b.dataset.val);
+    mountServe();
+  });
+
+  /* ── 퀴즈 ───────────────────────────────────────────────── */
+  function renderQuiz(){
+    const qz = currentSport().quiz, qs = qz.state, QITEMS = qz.items;
+    const body = $('#quizBody');
+    $('#qNum').textContent = '문제 ' + Math.min(qs.i + 1, QITEMS.length) + ' / ' + QITEMS.length;
+    $('#qScore').textContent = qs.score + '점';
+    $('#qBar').style.width = (qs.i / QITEMS.length * 100) + '%';
+
+    if (qs.i >= QITEMS.length){
+      $('#qBar').style.width = '100%';
+      const n = QITEMS.length;
+      const msg = qs.score === n ? '완벽해요! 이제 어디서든 통역 없이 통할 실력이에요.'
+        : qs.score === n - 1 ? '아주 좋아요. 하나만 더 익히면 끝이에요.'
+        : qs.score >= Math.ceil(n * 0.6) ? '기본은 잡혔어요. 틀린 문제 해설만 다시 봐도 충분해요.'
+        : '괜찮아요, 처음엔 다 그래요. 1탭 코트에서 다시 눌러 보면 훨씬 빨리 익어요.';
+      body.innerHTML =
+        '<div class="result"><div class="big">' + qs.score + ' / ' + n + '</div>' +
+        '<div class="msg">' + msg + '</div>' +
+        '<div class="sub">' + (qs.score >= n - 1 ? '동호회 첫날, 판정으로 실랑이할 일이 거의 없어질 거예요.' : '틀린 문제의 조항을 한 번만 읽어 두세요.') + '</div>' +
+        '<div class="row"><button class="btn" type="button" id="retry">다시 풀기</button>' +
+        '<button class="btn ghost" type="button" id="toCourt">코트에서 다시 보기</button></div></div>';
+      $('#retry').addEventListener('click', () => { qs.i = 0; qs.score = 0; qs.answered = false; renderQuiz(); });
+      $('#toCourt').addEventListener('click', () => activateTab('court'));
+      return;
+    }
+
+    const q = QITEMS[qs.i];
+    qs.answered = false;
+    body.innerHTML =
+      '<p class="q-text">' + q.q + '</p>' +
+      '<p class="q-sub">' + q.sub + '</p>' +
+      '<div class="opts" id="opts">' + q.opts.map((o, idx) =>
+        '<button class="opt" type="button" data-idx="' + idx + '"><span class="mk">' + 'ABCD'[idx] + '</span><span>' + o.t + '</span></button>'
+      ).join('') + '</div>' +
+      '<div id="explainSlot"></div>';
+
+    $$('#opts .opt').forEach(btn => btn.addEventListener('click', () => answerQuiz(parseInt(btn.getAttribute('data-idx'), 10))));
+  }
+
+  function answerQuiz(idx){
+    const qz = currentSport().quiz, qs = qz.state, QITEMS = qz.items;
+    if (qs.answered) return;
+    qs.answered = true;
+    const q = QITEMS[qs.i];
+    const picked = q.opts[idx];
+    if (picked.ok) qs.score++;
+    $$('#opts .opt').forEach((b, i) => {
+      b.disabled = true;
+      if (q.opts[i].ok) b.classList.add('correct');
+      if (i === idx && !q.opts[i].ok) b.classList.add('wrong');
+    });
+    $('#qScore').textContent = qs.score + '점';
+    $('#explainSlot').innerHTML =
+      '<div class="explain"><span class="flag ' + (picked.ok ? 'ok' : 'no') + '">' +
+      (picked.ok ? '정답이에요!' : '아쉬워요 — 정답은 “' + q.opts.find(o => o.ok).t + '”') + '</span>' +
+      q.why + '<br><span class="law">' + q.law + '</span></div>' +
+      '<div class="quiz-foot"><button class="btn" type="button" id="next">' +
+      (qs.i === QITEMS.length - 1 ? '결과 보기' : '다음 문제') + '</button></div>';
+    $('#next').addEventListener('click', () => { qs.i++; renderQuiz(); });
+  }
+
+  /* ── 탭 · 종목 전환 ─────────────────────────────────────── */
+  const TABS = ['court', 'serve', 'quiz'];
+  function activateTab(name){
+    tabName = name;
+    TABS.forEach(t => {
+      const sec = $('#tab-' + t);
+      const btn = $('#tabbtn-' + t);
+      const on = t === name;
+      sec.hidden = !on;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', String(on));
+    });
+    window.scrollTo({top:0, behavior:'auto'});
+  }
+  TABS.forEach(t => $('#tabbtn-' + t).addEventListener('click', () => activateTab(t)));
+
+  function activateSport(id){
+    if (!SPORTS[id]) return;
+    sportId = id;
+    document.body.dataset.sport = id;
+    $$('.sport').forEach(b => {
+      const on = b.dataset.sport === id;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    const sp = currentSport();
+    document.title = '코트룰 — ' + sp.name + ' 인/아웃 코트 | 4종목 시각적 룰 가이드';
+    $('#courtTitle').textContent = sp.court.title;
+    $('#courtTag').textContent = sp.court.tag;
+    $('#courtSub').innerHTML = sp.court.sub;
+    $('#courtFoot').textContent = sp.court.foot;
+    svgHalf.setAttribute('aria-label', sp.court.aria || (sp.name + ' 상대 코트 도해. 코트를 누르면 인/아웃을 판정합니다.'));
+    sp.court.build(svgHalf);
+    renderCourtControls();
+    renderPresets();
+    renderSide();
+    renderCriteria();
+    sp.court.zones(svgHalf, sp.court.state);
+    if (sp.court.state.pt){
+      drawMark(sp.court.state.pt.xm, sp.court.state.pt.ym);
+      renderVerdict(sp.court.judge(sp.court.state, sp.court.state.pt.xm, sp.court.state.pt.ym));
+    } else {
+      resetVerdict();
+    }
+    $('#serveTitle').textContent = sp.serve.title;
+    $('#serveTag').textContent = sp.serve.tag;
+    $('#serveSub').innerHTML = sp.serve.sub;
+    mountServe();
+    $('#quizTitle').textContent = sp.quiz.title;
+    $('#quizSub').innerHTML = sp.quiz.sub;
+    renderQuiz();
+    $('#footRule').textContent = sp.ruleSource;
+  }
+  $$('.sport').forEach(b => b.addEventListener('click', () => activateSport(b.dataset.sport)));
+
+  /* ══════════════════════════════════════════════════════════════
+     종목 모듈
+     ══════════════════════════════════════════════════════════════ */
+  /* ==MODULES== */
+
+  /* ══════════════════════════════════════════════════════════════
+     🟡 피클볼 (USA Pickleball Official Rulebook 2026)
+     ══════════════════════════════════════════════════════════════ */
+  const PB = { W:6.096, HALF:6.7056, KITY:4.572, CX:3.048, U:100, TOL:0.06 };
+
+  function pbLineHit(xm, ym){
+    const T = PB.TOL;
+    const near = (v, t) => Math.abs(v - t) <= T;
+    if (near(ym, 0)) return '베이스라인';
+    if (near(ym, PB.KITY)) return '키친 라인';
+    if (near(xm, 0) || near(xm, PB.W)) return '사이드 라인';
+    if (near(xm, PB.CX)) return '센터 라인';
+    return null;
+  }
+
+  function pbJudge(st, xm, ym){
+    const T = PB.TOL, W = PB.W, H = PB.HALF, K = PB.KITY, CX = PB.CX;
+    const near = (v, t) => Math.abs(v - t) <= T;
+    const out = (headline, why, law, tag) => ({ok:false, headline, why, law, tag, line:false});
+    const outL = (headline, why, law, tag, lineTxt) => ({ok:false, headline, why, law, tag, line:true, lineTxt});
+    const inn = (headline, why, law, tag, onLine) => ({ok:true, headline, why, law, tag, line:!!onLine});
+
+    /* ── 랠리 · 노바운드 발리: 누른 곳 = 내 발 위치 ─────────── */
+    if (st.sit === 'volley'){
+      if (ym >= K - T){
+        const onLine = near(ym, K);
+        return {ok:false, badge:'폴트!', cls:'out',
+          headline: onLine ? '키친 라인을 밟았어요 — 노바운드 발리는 폴트!' : '키친 안에서 노바운드 발리 — 폴트!',
+          why:'키친(NVZ)과 그 라인 안에서는 공이 바운드되기 전에 칠 수 없어요. 발이 라인을 밟고 있어도 폴트! 발리를 한 뒤 관성으로 키친·키친 라인에 닿아도 폴트입니다.',
+          law:'USA Pickleball 11.A.1 · 11.A.2', tag:'키친 발리 금지', line:onLine, lineTxt:'키친 라인 = 폴트'};
+      }
+      return {ok:true, badge:'OK!', cls:'in',
+        headline: ym < -T ? '베이스라인 뒤에서의 발리 — 가능해요!' : '키친 밖 — 노바운드 발리 가능!',
+        why:'발이 키친 밖(라인도 밟지 않음)에 있으니 노바운드 발리를 할 수 있어요. 단, 발리 후 관성으로 키친에 들어가거나 라인을 밟으면 폴트! 공은 상대 코트에 떨어지면 인입니다.',
+        law:'USA Pickleball 11.A', tag:'발리 가능', line:false};
+    }
+
+    /* ── 서브 ─────────────────────────────────────────────── */
+    if (st.sit === 'serve'){
+      if (ym > H + T)
+        return out('네트를 넘지 못했어요 — 서브 폴트!', '서브는 네트를 넘어야 해요. 네트에 맞고 넘어가는 건 괜찮아요.', 'USA Pickleball 7.E', '서브 폴트');
+      if (ym < -T)
+        return out('베이스라인을 넘어갔어요 — 롱 아웃!', '서브는 상대 서비스 코트(베이스라인까지) 안에 떨어져야 해요.', 'USA Pickleball 7.E.1', '롱 아웃');
+      if (xm < -T || xm > W + T)
+        return out('사이드 라인 밖이에요.', '서브는 사이드 라인 안쪽 서비스 코트에 떨어져야 해요.', 'USA Pickleball 7.E.1', '사이드 아웃');
+      if (near(ym, K))
+        return outL('키친 라인에 닿았어요 — 서브 폴트!',
+          '키친(NVZ)을 둘러싼 라인은 모두 키친의 일부예요. 서브는 키친과 키친 라인을 완전히 넘어 서비스 코트에 떨어져야 인이에요. 라인 위가 보통 인이지만, 서브의 키친 라인만은 예외 — 피클볼 최고의 함정!',
+          'USA Pickleball 7.E.2 · 8.C', '키친 라인 위', '키친 라인 = 폴트');
+      if (ym > K + T)
+        return out('키친(NVZ) 안에 떨어졌어요 — 서브 폴트!',
+          '서브는 키친을 완전히 넘어 서비스 코트(베이스라인~키친 라인 사이)에 떨어져야 해요. 키친 안에 떨어지면 폴트입니다.',
+          'USA Pickleball 7.E.2', '키친 안');
+      const targetLeft = st.side === 'right';   // 내 오른쪽에서 서브 → 상대의 오른쪽 = 화면 왼쪽
+      const wrongHalf = targetLeft ? (xm > CX + T) : (xm < CX - T);
+      if (wrongHalf)
+        return out('대각선 맞은편 서비스 코트가 아니에요.',
+          '서브는 센터 라인을 사이에 두고 대각선 맞은편 서비스 코트로 보내야 해요. 같은 쪽 서비스 코트에 떨어지면 폴트!',
+          'USA Pickleball 7.E', '대각선 아님');
+      const line = pbLineHit(xm, ym);
+      if (line)
+        return inn('라인 위에 떨어졌어요 → 인!',
+          '서비스 코트는 베이스라인·사이드 라인·센터 라인을 포함해요. 공이 ' + line + '에 닿았으니 인이에요. (키친 라인만 예외로 폴트!)',
+          'USA Pickleball 3.A.4.f · 8.B', line + ' 위', true);
+      return inn('인! 서비스 코트 안에 정확히 들어갔어요.',
+        '서브는 대각선 서비스 코트에 키친 라인을 넘어 떨어져야 해요. 이제 리시버가 반드시 한 번 바운드시킨 뒤에 리턴합니다(더블 바운드 룰).',
+        'USA Pickleball 7.E', '서비스 코트 안', false);
+    }
+
+    /* ── 랠리 · 바운드 후 (공이 떨어진 자리) ─────────────────── */
+    if (ym < -T)
+      return out('베이스라인을 넘어갔어요 — 롱 아웃!',
+        '랠리 중에도 코트 맨 뒤 베이스라인(44ft = 13.41m)을 넘으면 아웃이에요.',
+        'USA Pickleball 8.C', '롱 아웃');
+    if (ym > H + T)
+      return out('네트를 넘지 못했어요.',
+        '상대 코트로 넘어가지 못하고 네트에 걸리거나 이쪽으로 떨어지면 실점이에요.',
+        'USA Pickleball 9.B', '네트 못 넘음');
+    if (xm < -T || xm > W + T)
+      return out('사이드 라인 밖이에요.',
+        '사이드 라인(폭 20ft = 6.10m)보다 밖이면 아웃이에요.',
+        'USA Pickleball 8.C', '사이드 아웃');
+    if (near(ym, K))
+      return inn('키친 라인 위 → 인!',
+        '랠리에서는 키친 라인도 코트 라인이라 공이 닿으면 인이에요. 다만 이 공을 노바운드(발리)로 치면 언제나 폴트! 키친 금지는 발리 규정이에요.',
+        'USA Pickleball 8.B · 8.C', '키친 라인 위', true);
+    const line = pbLineHit(xm, ym);
+    if (line)
+      return inn('라인 위에 떨어졌어요 → 인!',
+        '코트 라인은 모두 그 안쪽의 일부예요. 공이 ' + line + '에 닿았으니 인이에요.',
+        'USA Pickleball 8.B', line + ' 위', true);
+    if (ym > K)
+      return inn('인! 키친 안에 바운드된 공이에요.',
+        '바운드된 공은 키친 안에 떨어져도 인이에요. 이제 공이 바운드됐으니 키친 안에서 쳐도 됩니다 — 단, 노바운드 발리는 언제나 금지!',
+        'USA Pickleball 3.A.4.c · 8.B', '키친 안 (바운드 후)', false);
+    return inn('인! 서비스 코트 안에 떨어졌어요.',
+      '베이스라인·사이드 라인·센터 라인·키친 라인까지, 코트 안이면 어디든 인이에요. 라인 위도 인!',
+      'USA Pickleball 8.B', '코트 안', false);
+  }
+
+  function pbBuild(svg){
+    const U = PB.U;
+    const W = PB.W * U, H = PB.HALF * U, K = PB.KITY * U, cx = PB.CX * U;
+    svg.setAttribute('viewBox', '-80 -78 870 838');
+    svg.innerHTML = '';
+    const defs = el('defs');
+    defs.innerHTML =
+      '<linearGradient id="floorG" x1="0" y1="0" x2="0.35" y2="1">' +
+        '<stop offset="0" stop-color="' + cssv('--court-hi') + '"/><stop offset="0.55" stop-color="' + cssv('--court-mid') + '"/><stop offset="1" stop-color="' + cssv('--court-lo') + '"/>' +
+      '</linearGradient>' +
+      '<pattern id="outHatch" width="26" height="26" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">' +
+        '<rect width="26" height="26" fill="rgba(5,20,15,.40)"/>' +
+        '<line x1="0" y1="0" x2="0" y2="26" stroke="rgba(255,140,120,.62)" stroke-width="3.4"/>' +
+      '</pattern>' +
+      '<filter id="glow" x="-40%" y="-40%" width="180%" height="180%">' +
+        '<feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>' +
+      '</filter>';
+    svg.appendChild(defs);
+    svg.appendChild(el('rect', {x:0, y:0, width:W, height:H, rx:4, fill:'url(#floorG)'}));
+    svg.appendChild(el('rect', {x:0, y:K, width:W, height:H - K, fill:'rgba(255,255,255,.05)'}));
+    svg.appendChild(el('g', {id:'zones'}));
+
+    const g = el('g', {stroke:'#E8F6EF', 'stroke-width':5, 'stroke-linecap':'square'});
+    g.appendChild(el('line', {x1:0, y1:0, x2:W, y2:0}));
+    g.appendChild(el('line', {x1:0, y1:0, x2:0, y2:H}));
+    g.appendChild(el('line', {x1:W, y1:0, x2:W, y2:H}));
+    g.appendChild(el('line', {x1:0, y1:K, x2:W, y2:K, 'stroke-width':7}));
+    g.appendChild(el('line', {x1:cx, y1:0, x2:cx, y2:K}));
+    svg.appendChild(g);
+
+    const netG = el('g');
+    netG.appendChild(el('rect', {x:0, y:H, width:W, height:15, fill:'rgba(232,246,239,.30)'}));
+    for (let x = 0; x <= W; x += 17) netG.appendChild(el('line', {x1:x, y1:H, x2:x, y2:H + 15, stroke:'rgba(4,21,15,.30)', 'stroke-width':2}));
+    netG.appendChild(el('rect', {x:0, y:H, width:W, height:15, fill:'none', stroke:'rgba(232,246,239,.75)', 'stroke-width':2}));
+    netG.appendChild(el('circle', {cx:-3, cy:H + 7, r:6, fill:'#E8F6EF'}));
+    netG.appendChild(el('circle', {cx:W + 3, cy:H + 7, r:6, fill:'#E8F6EF'}));
+    svg.appendChild(netG);
+
+    const lab = el('g');
+    lab.appendChild(el('text', {x:W/2, y:-32, 'text-anchor':'middle', 'font-size':25}, '베이스라인'));
+    lab.appendChild(el('text', {x:W/2, y:H + 62, 'text-anchor':'middle', 'font-size':23, 'class':'netLabel'}, '네트 (이 선을 넘어야 인)'));
+    lab.appendChild(el('text', {x:W + 14, y:K + 7, 'text-anchor':'start', 'font-size':19}, '키친 라인'));
+    lab.appendChild(el('text', {x:W + 14, y:(K + H)/2 + 7, 'text-anchor':'start', 'font-size':19}, '키친 (NVZ) 2.13m'));
+    lab.appendChild(el('text', {x:-26, y:H/2, 'text-anchor':'middle', 'font-size':19, transform:'rotate(-90 -26 ' + (H/2) + ')'}, '사이드 라인'));
+    svg.appendChild(lab);
+
+    svg.appendChild(el('g', {id:'marks'}));
+  }
+
+  function pbZones(svg, st){
+    const zones = $('#zones', svg);
+    if (!zones) return;
+    zones.innerHTML = '';
+    const U = PB.U;
+    const W = PB.W * U, H = PB.HALF * U, K = PB.KITY * U, cx = PB.CX * U;
+    const acc = cssv('--accent');
+    let r;
+    if (st.sit === 'serve'){
+      const leftTarget = st.side === 'right';
+      r = {x: leftTarget ? 0 : cx, y:0, w:cx, h:K};
+      const wx = leftTarget ? cx : 0;
+      zones.appendChild(el('rect', {x:wx, y:0, width:cx, height:K, fill:'url(#outHatch)'}));
+      zones.appendChild(el('text', {x:wx + cx/2, y:K/2 + 7, 'text-anchor':'middle', 'font-size':20, 'class':'hatchText'}, '대각선 아님'));
+      zones.appendChild(el('rect', {x:0, y:K, width:W, height:H - K, fill:'url(#outHatch)'}));
+      zones.appendChild(el('text', {x:W/2, y:(K + H)/2 + 7, 'text-anchor':'middle', 'font-size':20, 'class':'hatchText'}, '키친·키친 라인 = 서브 폴트!'));
+    } else if (st.sit === 'volley'){
+      r = {x:0, y:0, w:W, h:K};
+      zones.appendChild(el('rect', {x:0, y:K, width:W, height:H - K, fill:'url(#outHatch)'}));
+      zones.appendChild(el('text', {x:W/2, y:(K + H)/2 + 7, 'text-anchor':'middle', 'font-size':20, 'class':'hatchText'}, '키친 — 노바운드 발리 금지'));
+    } else {
+      r = {x:0, y:0, w:W, h:H};
+      zones.appendChild(el('text', {x:W/2, y:(K + H)/2 + 7, 'text-anchor':'middle', 'font-size':19, 'class':'hatchText ok'}, '키친 안도 인 (바운드 후)'));
+    }
+    zones.appendChild(el('rect', {x:r.x, y:r.y, width:r.w, height:r.h, fill:accA(.30), stroke:accA(.30), 'stroke-width':12}));
+    zones.appendChild(el('rect', {x:r.x, y:r.y, width:r.w, height:r.h, fill:accA(.26), stroke:acc, 'stroke-width':4, 'stroke-dasharray': st.sit === 'serve' ? '14 9' : '0'}));
+  }
+
+  function pbCriteria(st){
+    if (st.sit === 'volley'){
+      return '<b>누른 자리 = 내 발 위치</b> <i class="dot"></i> 키친·키친 라인 위면 <b>폴트</b> <i class="dot"></i> 키친 밖은 발리 OK (관성 주의)';
+    }
+    if (st.sit === 'serve'){
+      return '<b>서브</b> 키친 라인을 완전히 넘어야 인 <i class="dot"></i> <b>대각선</b> ' + (st.side === 'right' ? '(화면 왼쪽)' : '(화면 오른쪽)') + ' 서비스 코트 <i class="dot"></i> 베이스라인·사이드·센터 라인 위는 인';
+    }
+    return '<b>옆</b> 사이드 라인 <i class="dot"></i> <b>뒤</b> 베이스라인 <i class="dot"></i> 키친 안·키친 라인도 인 (바운드 후) <i class="dot"></i> 라인 위 = 인';
+  }
+
+  /* ── 피클볼 서브·점수 탭 ───────────────────────────────── */
+  function pbServeHtml(s){
+    const servingScore = s.who === 'us' ? s.my : s.op;
+    const receivingScore = s.who === 'us' ? s.op : s.my;
+    const even = servingScore % 2 === 0;
+    const sideTxt = even ? '오른쪽' : '왼쪽';
+    const whoTxt = s.who === 'us' ? '우리' : '상대';
+    const screenSide = s.who === 'us'
+      ? (even ? '아래쪽 오른편' : '아래쪽 왼편')
+      : (even ? '위쪽 왼편' : '위쪽 오른편');
+    const targetScreen = s.who === 'us'
+      ? (even ? '맨 위 왼편' : '맨 위 오른편')
+      : (even ? '맨 아래 오른편' : '맨 아래 왼편');
+    const doubles = s.mode === 'doubles';
+    const acc = cssv('--accent');
+    const callNums = doubles
+      ? [servingScore, receivingScore, s.serverNum]
+      : [servingScore, receivingScore];
+    const callHtml = callNums.map((n, i) => '<span class="num' + (i === 0 ? '' : ' dim') + '">' + n + '</span>').join('<span class="num dim">–</span>');
+    const gameOver = (s.my >= 11 || s.op >= 11) && Math.abs(s.my - s.op) >= 2;
+    return `
+    <div class="layout">
+      <div class="stack">
+        <div class="card score-card">
+          <div class="score-row">
+            <span class="who">우리 점수<small>서빙 팀 점수의 홅짝으로 서브 자리가 정해져요</small></span>
+            <div class="stepper">
+              <button type="button" data-act="myMinus" aria-label="우리 점수 1점 줄이기">−</button>
+              <span class="val">${s.my}</span>
+              <button type="button" data-act="myPlus" aria-label="우리 점수 1점 올리기">+</button>
+            </div>
+          </div>
+          <div class="score-row">
+            <span class="who">상대 점수<small>리시빙 팀 점수</small></span>
+            <div class="stepper">
+              <button type="button" data-act="opMinus" aria-label="상대 점수 1점 줄이기">−</button>
+              <span class="val">${s.op}</span>
+              <button type="button" data-act="opPlus" aria-label="상대 점수 1점 올리기">+</button>
+            </div>
+          </div>
+          <div class="call-big">
+            ${callHtml}
+            <span class="lbl"><b>${doubles ? '3숫자 콜: 서빙팀 – 리시빙팀 – 서버 번호' : '단식 콜: 서버 – 리시버'}</b><br>${gameOver ? '게임 종료 — ' + (s.my > s.op ? '우리' : '상대') + ' 승리!' : '서빙 팀 점수 ' + servingScore + ' (' + (even ? '짝수 → 오른쪽' : '홀수 → 왼쪽') + ')'}</span>
+          </div>
+          <div class="ctrl-row" style="margin-top:10px;gap:8px">
+            <div class="ctrl" style="flex:1 1 110px">
+              <span class="ctrl-label">서브권</span>
+              <div class="seg" role="group" aria-label="서브권">
+                <button type="button" data-act="who" data-val="us" aria-pressed="${s.who === 'us'}">우리</button>
+                <button type="button" data-act="who" data-val="them" aria-pressed="${s.who === 'them'}">상대</button>
+              </div>
+            </div>
+            <div class="ctrl" style="flex:1 1 110px">
+              <span class="ctrl-label">경기 방식</span>
+              <div class="seg" role="group" aria-label="경기 방식">
+                <button type="button" data-act="mode" data-val="singles" aria-pressed="${s.mode === 'singles'}">단식</button>
+                <button type="button" data-act="mode" data-val="doubles" aria-pressed="${s.mode === 'doubles'}">복식</button>
+              </div>
+            </div>
+            ${doubles ? `<div class="ctrl" style="flex:1 1 110px">
+              <span class="ctrl-label">서버 번호</span>
+              <div class="seg" role="group" aria-label="서버 번호">
+                <button type="button" data-act="serverNum" data-val="1" aria-pressed="${s.serverNum === 1}">1번 서버</button>
+                <button type="button" data-act="serverNum" data-val="2" aria-pressed="${s.serverNum === 2}">2번 서버</button>
+              </div>
+            </div>` : ''}
+          </div>
+          <div class="serve-callout">${whoTxt} 서빙 · ${doubles ? s.serverNum + '번 서버 · ' : ''}서빙 팀 점수 <b>${servingScore}</b> (${even ? '짝수' : '홀수'}) → <b>${sideTxt}</b> 서브 코트 (그림에서는 ${screenSide})<br>목표는 대각선 맞은편 ${targetScreen} 서비스 코트예요.</div>
+          <p class="serve-note"><b>서브권을 가진 팀만 점수를 냅니다.</b> 서빙 팀이 랠리를 이기면 1점 — 같은 서버가 오른쪽↔왼쪽 코트를 번갈아 다시 서브해요. 서브를 잃으면 서브권만 넘어가고 점수는 그대로! (복식은 두 번째 서버까지 잃으면 사이드 아웃)</p>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn ghost" type="button" data-act="reset" style="padding:9px 14px;font-size:12.5px">0–0–2로 되돌리기</button>
+          </div>
+        </div>
+
+        <div class="card rule-card">
+          <h3><span class="k">점수</span> 3숫자 콜링까지</h3>
+          <ul class="rule-list">
+            <li><i class="b"></i><span>게임 승리 — 먼저 <b>11점</b>, <b>2점 차</b> 이상</span></li>
+            <li><i class="b"></i><span>득점 — <b>서브권을 가진 팀만</b> 랠리를 이기면 1점</span></li>
+            <li><i class="b"></i><span>복식 콜 — <b>서빙팀 점수 – 리시빙팀 점수 – 서버 번호</b>. 첫 콜은 <b>0–0–2</b>!</span></li>
+            <li><i class="b"></i><span>단식 콜 — 두 숫자 (서버 점수 – 리시버 점수), 시작은 0–0</span></li>
+            <li><i class="b"></i><span>서브 자리 — 서빙 팀 점수 <b>짝수 = 오른쪽</b>, <b>홀수 = 왼쪽</b></span></li>
+            <li><i class="b"></i><span>2번 서버가 랠리를 잃으면 <b>사이드 아웃</b> — 서브권이 상대 팀으로 넘어가요</span></li>
+          </ul>
+          <p class="small-note">USA Pickleball Rulebook 2026 · 4.A · 5.B · 6.B.2 (콜링) · 6.B.1 (단식).</p>
+        </div>
+      </div>
+
+      <div class="card serve-court-card">
+        <div class="serve-box">
+          <svg id="courtFull" role="img" aria-label="피클볼 코트 전체 도해. 서빙 팀 점수 홅짝에 따라 서버 위치와 대각선 목표 서비스 코트를 표시합니다."></svg>
+        </div>
+        <div class="serve-legend">
+          <span><i style="background:${accA(.55)};border:1px solid ${acc}"></i>서버 자리 / 목표 서비스 코트</span>
+          <span><i style="background:rgba(255,255,255,.18)"></i>나머지 코트</span>
+          <span><i style="background:#FFC24A"></i>서브 방향</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rules-grid">
+      <div class="card rule-card">
+        <h3><span class="k">서브</span> 합법적인 서브 4가지</h3>
+        <ul class="rule-list">
+          <li><i class="b"></i><span>팔을 <b>밑에서 위로</b> 올리며, 공을 <b>허리 높이 아래</b>에서 칩니다.</span></li>
+          <li><i class="b"></i><span>공은 <b>대각선 맞은편 서비스 코트</b>에 떨어져야 해요. 라인 위(베이스라인·사이드·센터)는 인!</span></li>
+          <li><i class="b"></i><span>서브는 <b>키친과 키친 라인을 완전히 넘어야</b> 해요. 키친 라인에 닿으면 <b>폴트</b>!</span></li>
+          <li><i class="b"></i><span>서브 공은 반드시 <b>바운드 후에</b> 리턴 — 노바운드로 리턴하면 리시버 폴트!</span></li>
+        </ul>
+        <p class="small-note">USA Pickleball 7.C (발리 서브 동작) · 7.E · 10.A.1.</p>
+      </div>
+
+      <div class="card rule-card">
+        <h3><span class="k">투 바운드</span> 더블 바운드 룰</h3>
+        <ul class="rule-list">
+          <li><i class="b"></i><span>서브를 받은 <b>리시버는 반드시 한 번 바운드</b>시킨 뒤에 리턴해요.</span></li>
+          <li><i class="b"></i><span>서브를 넣은 <b>서빙 팀도 리턴을 한 번 바운드</b> 뒤에 쳐야 해요.</span></li>
+          <li><i class="b"></i><span>그 <b>두 번의 바운드</b>가 지나면 그때부터는 발리도 가능!</span></li>
+          <li><i class="b"></i><span>바운드 전에 치면 폴트 — 상대가 포인트를 가져갑니다.</span></li>
+        </ul>
+        <p class="small-note">USA Pickleball 10.A (Two-Bounce Rule) · 10.A.1 · 10.A.2.</p>
+      </div>
+
+      <div class="card rule-card">
+        <h3><span class="k">주의</span> 키친(NVZ), 이거만 알면 돼요</h3>
+        <ul class="rule-list">
+          <li><i class="b amber"></i><span><b>노바운드 발리는 키친 안·키친 라인 위에서 금지</b>. 발이 라인을 밟아도 폴트!</span></li>
+          <li><i class="b amber"></i><span>발리 뒤 <b>관성(모멘텀)</b>으로 키친에 들어가거나 라인을 밟아도 폴트.</span></li>
+          <li><i class="b amber"></i><span><b>바운드된 공</b>은 키친 안에서 쳐도 괜찮아요.</span></li>
+        </ul>
+        <p class="small-note">USA Pickleball 11.A.1 · 11.A.2 · 11.A.3.</p>
+      </div>
+    </div>`;
+  }
+
+  function pbServeAct(s, act, val){
+    switch (act){
+      case 'myPlus': s.my = clamp(s.my + 1, 0, 15); break;
+      case 'myMinus': s.my = clamp(s.my - 1, 0, 15); break;
+      case 'opPlus': s.op = clamp(s.op + 1, 0, 15); break;
+      case 'opMinus': s.op = clamp(s.op - 1, 0, 15); break;
+      case 'who': s.who = val; break;
+      case 'mode': s.mode = val; break;
+      case 'serverNum': s.serverNum = +val; break;
+      case 'reset': s.my = 0; s.op = 0; s.who = 'us'; s.serverNum = 2; break;
+    }
+  }
+
+  function pbDrawFull(s){
+    const svg = $('#courtFull');
+    if (!svg) return;
+    const U = PB.U, W = PB.W * U, L = PB.HALF * 2 * U, N = PB.HALF * U, K = PB.KITY * U, cx = PB.CX * U;
+    svg.setAttribute('viewBox', '-80 -170 770 1720');
+    svg.innerHTML = '';
+    const defs = el('defs');
+    defs.innerHTML =
+      '<linearGradient id="floorG2" x1="0" y1="0" x2="0.4" y2="1">' +
+        '<stop offset="0" stop-color="' + cssv('--court-hi') + '"/><stop offset="0.5" stop-color="' + cssv('--court-mid') + '"/><stop offset="1" stop-color="' + cssv('--court-lo') + '"/>' +
+      '</linearGradient>' +
+      '<marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">' +
+        '<path d="M0 0 L10 5 L0 10 z" fill="#FFC24A"/></marker>';
+    svg.appendChild(defs);
+    svg.appendChild(el('rect', {x:0, y:0, width:W, height:L, rx:5, fill:'url(#floorG2)'}));
+    /* 키친에 밝은 톤 */
+    svg.appendChild(el('rect', {x:0, y:K, width:W, height:N - K, fill:'rgba(255,255,255,.05)'}));
+    svg.appendChild(el('rect', {x:0, y:L - K, width:W, height:N - K, fill:'rgba(255,255,255,.05)'}));
+
+    const g = el('g', {stroke:'#E8F6EF', 'stroke-width':5, 'stroke-linecap':'square'});
+    const line = (x1, y1, x2, y2, ex) => g.appendChild(el('line', Object.assign({x1, y1, x2, y2}, ex || {})));
+    line(0, 0, W, 0); line(0, L, W, L);
+    line(0, 0, 0, L); line(W, 0, W, L);
+    line(0, K, W, K, {'stroke-width':7}); line(0, L - K, W, L - K, {'stroke-width':7});
+    line(cx, 0, cx, K); line(cx, L - K, cx, L);
+    svg.appendChild(g);
+
+    const netG = el('g');
+    netG.appendChild(el('rect', {x:-10, y:N - 7, width:W + 20, height:14, fill:'rgba(232,246,239,.32)'}));
+    for (let x = -10; x <= W + 10; x += 16) netG.appendChild(el('line', {x1:x, y1:N - 7, x2:x, y2:N + 7, stroke:'rgba(4,21,15,.32)', 'stroke-width':2}));
+    netG.appendChild(el('rect', {x:-10, y:N - 7, width:W + 20, height:14, fill:'none', stroke:'rgba(232,246,239,.8)', 'stroke-width':2}));
+    svg.appendChild(netG);
+
+    const lab = el('g');
+    lab.appendChild(el('text', {x:cx, y:-118, 'text-anchor':'middle', 'font-size':27, fill:'rgba(255,255,255,.72)'}, '상대 코트'));
+    lab.appendChild(el('text', {x:cx, y:L + 108, 'text-anchor':'middle', 'font-size':27, fill:'rgba(255,255,255,.75)'}, '내 코트'));
+    lab.appendChild(el('text', {x:W + 14, y:N + 7, 'text-anchor':'start', 'font-size':22, fill:cssv('--accent')}, '네트'));
+    lab.appendChild(el('text', {x:cx/2, y:L + 150, 'text-anchor':'middle', 'font-size':21, fill:'rgba(255,255,255,.55)'}, '왼쪽'));
+    lab.appendChild(el('text', {x:cx + cx/2, y:L + 150, 'text-anchor':'middle', 'font-size':21, fill:'rgba(255,255,255,.55)'}, '오른쪽'));
+    svg.appendChild(lab);
+
+    const zones = el('g', {id:'zonesFull'});
+    svg.appendChild(zones);
+    const acc = cssv('--accent');
+    const servingScore = s.who === 'us' ? s.my : s.op;
+    const even = servingScore % 2 === 0;
+    let sArea, tbox, sdot, tc;
+    if (s.who === 'us'){
+      const sx = even ? cx : 0;
+      sArea = {x:sx, y:L, w:cx, h:120};
+      tbox = {x: even ? 0 : cx, y:0, w:cx, h:K};
+      sdot = {x: sx + cx/2, y: L + 55};
+    } else {
+      const sx = even ? 0 : cx;
+      sArea = {x:sx, y:-120, w:cx, h:120};
+      tbox = {x: even ? cx : 0, y:L - K, w:cx, h:K};
+      sdot = {x: sx + cx/2, y:-55};
+    }
+    tc = {x: tbox.x + cx/2, y: tbox.y + K/2};
+    zones.appendChild(el('rect', {x:sArea.x, y:sArea.y, width:sArea.w, height:sArea.h, fill:accA(.22), stroke:accA(.7), 'stroke-width':3, 'stroke-dasharray':'10 7'}));
+    zones.appendChild(el('rect', {x:tbox.x, y:tbox.y, width:tbox.w, height:tbox.h, fill:accA(.30), stroke:acc, 'stroke-width':4}));
+    zones.appendChild(el('text', {x:sdot.x, y:sdot.y - 26, 'text-anchor':'middle', 'font-size':24, fill:'#EAFFD9', 'font-weight':800}, '서버'));
+    zones.appendChild(el('text', {x:tc.x, y:tc.y - 24, 'text-anchor':'middle', 'font-size':24, fill:'#EAFFD9', 'font-weight':800}, '리시버'));
+    zones.appendChild(el('circle', {cx:sdot.x, cy:sdot.y, r:11, fill:'#FFC24A', stroke:'#08251C', 'stroke-width':3}));
+    zones.appendChild(el('circle', {cx:tc.x, cy:tc.y, r:11, fill:acc, stroke:'#08251C', 'stroke-width':3}));
+
+    const dx = tc.x - sdot.x, dy = tc.y - sdot.y;
+    const len = Math.hypot(dx, dy) || 1;
+    const trim = 24;
+    const ax2 = sdot.x + dx / len * trim, ay2 = sdot.y + dy / len * trim;
+    const bx2 = tc.x - dx / len * (trim + 6), by2 = tc.y - dy / len * (trim + 6);
+    const mx = (ax2 + bx2) / 2, my = (ay2 + by2) / 2;
+    zones.appendChild(el('path', {
+      d:'M' + ax2 + ' ' + ay2 + ' Q' + (mx + 30) + ' ' + my + ' ' + bx2 + ' ' + by2,
+      fill:'none', stroke:'#FFC24A', 'stroke-width':4, 'stroke-linecap':'round',
+      'marker-end':'url(#arrowHead)', 'stroke-dasharray':'14 9', opacity:.95
+    }));
+  }
+
+  SPORTS.pickleball = {
+    name:'피클볼', emoji:'🟡',
+    ruleSource:'USA Pickleball Official Rulebook 2026 (3.A 코트 · 5.B 서브 순서 · 6.B 콜링 · 7.E 서브 배치 · 8 라인 콜 · 10.A 투 바운드 · 11.A 키친(NVZ))',
+    court:{
+      U: PB.U,
+      clickBounds:{x0:-0.45, x1:PB.W + 0.45, y0:-0.45, y1:PB.HALF + 0.45},
+      title:'피클볼 코트를 눌러 판정 받기',
+      tag:'상대 코트 쪽 · 탭/클릭',
+      sub:'아래는 <b>네트 건너편 상대 코트</b>예요. <b>서브</b>에서는 키친 라인에 닿으면 바로 폴트! <b>바운드 후</b>에는 키친 안도 인이에요. <b>노바운드 발리</b>를 고르면 누르는 곳이 내 발 위치로 바뀝니다.',
+      foot:'13.41m × 6.10m (44×20ft) · 키친/NVZ 2.13m (7ft) · 라인 5cm',
+      ball:'pickleball',
+      lineTxt:'라인 위 = 인',
+      idle:{headline:'코트 안 아무 곳이나 눌러 보세요', why:'공이 떨어진 자리(발리 모드에서는 내 발 위치)를 누르면 판정과 이유가 바로 나옵니다.'},
+      state:{sit:'bounce', side:'right', pt:null},
+      controls:[
+        {key:'sit', label:'상황', opts:[{v:'bounce', t:'랠리 · 바운드 후'}, {v:'volley', t:'랠리 · 노바운드 발리'}, {v:'serve', t:'서브'}]},
+        {key:'side', label:'내 서브 코트', opts:[{v:'right', t:'오른쪽'}, {v:'left', t:'왼쪽'}], show: st => st.sit === 'serve'}
+      ],
+      presets:[
+        {xm: 3.6, ym: PB.KITY, t:'키친 라인 위', s:'서브에선 폴트! 랠리선 인'},
+        {xm: 3.6, ym: PB.KITY + 0.9, t:'키친 안', s:'바운드 후 OK · 발리 폴트'},
+        {xm: PB.CX, ym: 2.3, t:'센터 라인 위', s:'서브도 인 (센터 라인 포함)'},
+        {xm: PB.W, ym: 2.3, t:'사이드 라인 위', s:'라인 위 = 인'},
+        {xm: 4.5, ym: 2.3, t:'오른쪽 서비스 코트', s:'서브에선 대각선 아니면 아웃'},
+        {xm: 2.0, ym: 0, t:'베이스라인 위', s:'라인 위 = 인'}
+      ],
+      legend:[
+        {cls:'sw in', t:'지금 인(유효)인 구역'},
+        {cls:'sw out', t:'아웃·폴트 구역'},
+        {cls:'sw', style:'background:#F6FCF9', t:'코트 라인·키친 라인'}
+      ],
+      refTitle:'상황별 비교',
+      refHead:['상황', '키친(NVZ) 안', '키친 라인 위'],
+      refRows:[
+        {key:'bounce', cells:['랠리 · 바운드 후', '인', '인']},
+        {key:'volley', cells:['랠리 · 노바운드 발리(발)', '폴트', '폴트']},
+        {key:'serve', cells:['서브 공 착지', '폴트', '폴트']}
+      ],
+      refKey: st => st.sit,
+      sideNote:'<b>서브</b>는 키친과 키친 라인을 완전히 넘어야 하고, <b>발리</b>는 키친 밖에서만. <b>바운드된 공</b>은 키친 안에서 쳐도 OK!',
+      build: pbBuild,
+      zones: pbZones,
+      judge: pbJudge,
+      criteria: pbCriteria,
+      labelOf(st){
+        const s = st.sit === 'volley' ? '랠리 · 노바운드 발리 (내 발 위치)' : (st.sit === 'serve' ? ('서브 · ' + (st.side === 'right' ? '오른쪽' : '왼쪽') + '에서') : '랠리 · 바운드 후');
+        return s;
+      },
+      posTxt(st, xm, ym){
+        return '네트에서 ' + n1(PB.HALF - ym) + 'm · 왼쪽 라인에서 ' + n1(xm) + 'm';
+      }
+    },
+    serve:{
+      title:'3숫자 콜링과 서브 자리',
+      tag:'내 점수 – 상대 점수 – 서버 번호',
+      sub:'피클볼은 서브권을 가진 팀만 점수를 내요. 점수를 올리고 서버 번호를 바꿔 보면 <b>콜</b>과 <b>서브 자리</b>가 바로 바뀝니다.',
+      state:{my:0, op:0, who:'us', serverNum:2, mode:'doubles'},
+      html(){ return pbServeHtml(this.state); },
+      draw(){ pbDrawFull(this.state); },
+      act(act, val){ pbServeAct(this.state, act, val); }
+    },
+    quiz:{
+      title:'피클볼에서 제일 많이 싸우는 5문제',
+      sub:'입문자끼리 가장 자주 부딪히는 상황만 모았어요. 틀려도 괜찮습니다. 해설에 근거 조항까지 붙여 두었어요.',
+      state:{i:0, score:0, answered:false},
+      items:[
+        {
+          q:'서브한 공이 키친 라인에 딱 닿아 떨어졌어요. 서비스 코트 안쪽인데, 인일까요?',
+          sub:'피클볼 최고의 함정',
+          opts:[
+            {t:'아웃(폴트) — 키친 라인은 키친의 일부, 서브는 키친 라인을 넘어야 인', ok:true},
+            {t:'인 — 라인 위는 언제나 인', ok:false},
+            {t:'인 — 다만 상대가 서브권을 가져간다', ok:false}
+          ],
+          why:'피클볼에서 키친(NVZ)을 둘러싼 라인은 모두 키친의 일부예요. 서브는 키친과 키친 라인을 완전히 넘어 서비스 코트에 떨어져야 인입니다. 라인 위가 보통 인이지만 서브의 키친 라인만은 예외!',
+          law:'USA Pickleball 7.E.2 · 8.C'
+        },
+        {
+          q:'키친 안에 서서 상대의 공을 바운드 전에 그대로(노바운드 발리로) 쳤어요.',
+          sub:'발리 금지 구역',
+          opts:[
+            {t:'폴트 — 키친 안에서는 노바운드 발리 금지', ok:true},
+            {t:'괜찮음 — 공이 넘어갔으면 됨', ok:false},
+            {t:'렛 — 다시 한다', ok:false}
+          ],
+          why:'키친(비발리 구역) 안에서는 공이 바운드되기 전에 공을 칠 수 없어요. 라인을 밟고 있어도 폴트입니다.',
+          law:'USA Pickleball 11.A.1'
+        },
+        {
+          q:'공이 키친 안에 한 번 바운드된 뒤, 그 공을 키친 안에서 그대로 쳤어요.',
+          sub:'바운드 후에는 어떨까요?',
+          opts:[
+            {t:'괜찮음 — 바운드된 공은 키친 안에서 쳐도 된다', ok:true},
+            {t:'폴트 — 키친 안에서는 절대 못 친다', ok:false},
+            {t:'폴트 — 키친 안에서는 디핑만 된다', ok:false}
+          ],
+          why:'키친에서 금지되는 건 노바운드 발리뿐이에요. 공이 한 번 바운드된 뒤에는 키친 안에 서서 쳐도 됩니다.',
+          law:'USA Pickleball 11.A'
+        },
+        {
+          q:'더블 바운드(투 바운드) 룰 — 서브를 받은 리시버는 어떻게 해야 하나요?',
+          sub:'서브 다음 첫 리턴',
+          opts:[
+            {t:'서브 공을 한 번 바운드시킨 뒤에 리턴해야 한다', ok:true},
+            {t:'바로 발리로 리턴해도 된다', ok:false},
+            {t:'두 번 바운드된 뒤에 쳐야 한다', ok:false}
+          ],
+          why:'서브와 서브 리턴은 반드시 한 번 바운드된 뒤에 쳐야 해요. 리시버가 바운드 전에 리턴하면 실점, 서빙 팀도 리턴을 바운드 전에 치면 실점입니다. 두 번의 바운드가 지나면 그다음부터 발리 가능!',
+          law:'USA Pickleball 10.A'
+        },
+        {
+          q:'키친 밖에서 노바운드로 공을 쳤는데, 스윙 관성 때문에 발이 키친 라인을 밟았어요.',
+          sub:'발리 뒤 관성(모멘텀)',
+          opts:[
+            {t:'폴트 — 발리 뒤 관성으로 키친에 들어가도 폴트', ok:true},
+            {t:'괜찮음 — 공은 이미 넘어갔다', ok:false},
+            {t:'괜찮음 — 라인을 밟은 것뿐이니', ok:false}
+          ],
+          why:'발리를 한 뒤 관성(모멘텀)으로 키친이나 키친 라인에 닿아도 폴트예요. 공이 이미 죽은 뒤라도 마찬가지입니다. 발리 후에는 몸을 완전히 멈춰 키친 밖에 있어야 해요.',
+          law:'USA Pickleball 11.A.2'
+        }
+      ]
+    }
+  };
+
+  /* ══════════════════════════════════════════════════════════════
+     🏓 탁구 (ITTF Statutes 2026 · Laws of Table Tennis)
+     ══════════════════════════════════════════════════════════════ */
+  const TT = { W:1.525, HALF:1.37, CX:0.7625, U:400, TOL:0.03 };
+
+  function ttLineHit(xm, ym){
+    const T = TT.TOL;
+    const near = (v, t) => Math.abs(v - t) <= T;
+    if (near(ym, 0)) return '엔드 라인';
+    if (near(xm, 0) || near(xm, TT.W)) return '사이드 라인';
+    if (near(xm, TT.CX)) return '센터 라인';
+    return null;
+  }
+
+  function ttJudge(st, xm, ym){
+    const T = TT.TOL, W = TT.W, H = TT.HALF, CX = TT.CX;
+    const near = (v, t) => Math.abs(v - t) <= T;
+    const out = (headline, why, law, tag) => ({ok:false, headline, why, law, tag, line:false});
+    const inn = (headline, why, law, tag, onLine) => ({ok:true, headline, why, law, tag, line:!!onLine});
+    const isServe = st.sit === 'serve';
+    const isDoubles = st.mode === 'doubles';
+
+    if (ym < -T)
+      return out('엔드 라인을 넘어갔어요.',
+        isServe ? '서브는 상대 코트의 엔드 라인 안에 떨어져야 해요. 엔드 라인을 넘으면 롱 아웃!' : '테이블 뒤쪽 끝선(엔드 라인)을 넘으면 아웃이에요.',
+        'ITTF 2.6 · 2.10', '롱 아웃');
+    if (ym > H + T)
+      return out('네트를 넘지 못했어요.',
+        '공은 네트를 넘거나 네트를 돌아서 상대 코트에 닿아야 해요. 못 넘으면 실점!',
+        'ITTF 2.7 · 2.10', '네트 못 넘음');
+    if (xm < -T || xm > W + T)
+      return out('테이블 밖 — 옆면(사이드)에 맞았어요!',
+        '플레이 면은 테이블 윗면(엣지 모서리까지)만이에요. 수직 옆면이나 바깥으로 떨어지면 아웃입니다. 윗면 모서리(엣지)에 스치면 인!',
+        'ITTF 2.1 · 2.10', '옆면·테이블 밖');
+
+    if (isServe && isDoubles){
+      if (near(xm, CX))
+        return inn('센터 라인 위 → 인!',
+          '복식 서브에서 센터 라인은 오른쪽 하프의 일부로 봐요. 공이 센터 라인에 닿으면 오른쪽 하프에 떨어진 것으로 인이에요.',
+          'ITTF 2.1.3 · 2.6.3', '센터 라인 위', true);
+      const targetLeft = st.side === 'right';   // 내 오른쪽 하프에서 서브 → 상대의 오른쪽 하프 = 화면 왼쪽
+      const wrongHalf = targetLeft ? (xm > CX + T) : (xm < CX - T);
+      if (wrongHalf)
+        return out('대각선 맞은편 하프가 아니에요.',
+          '복식 서브는 내 오른쪽 하프 → 대각선 맞은편 상대의 오른쪽 하프로만 가야 해요. 같은 쪽 하프에 떨어지면 상대가 포인트를 가져갑니다.',
+          'ITTF 2.6.3 · 2.10', '대각선 아님');
+    }
+
+    const line = ttLineHit(xm, ym);
+    if (line)
+      return inn('라인 위 / 엣지에 걸쳤어요 → 인!',
+        '테이블 윗면 모서리(엣지)와 흰 선은 플레이 면의 일부예요. 공이 ' + line + '에 닿았으니 인이에요. 단, 수직 옆면(사이드)에 맞으면 아웃!',
+        'ITTF 2.1 · 2.10', line + ' 위', true);
+
+    if (isServe && !isDoubles)
+      return inn('인! 단식 서브는 상대 하프 어디에 떨어져도 돼요.',
+        '단식 서브는 자기 코트에 한 번, 네트를 넘어 상대 코트에 한 번 바운드해야 해요. 센터 라인은 신경 쓰지 않아도 됩니다 (그림은 상대 코트에서의 2번째 바운드).',
+        'ITTF 2.6.2', '단식 서브 구역', false);
+    if (isServe && isDoubles)
+      return inn('인! 대각선 오른쪽 하프 안이에요.',
+        '복식 서브는 내 코트 오른쪽 하프 → 대각선 맞은편 상대의 오른쪽 하프 순서로 떨어져야 해요.',
+        'ITTF 2.6.3', '오른쪽 하프 안', false);
+    return inn('인! 테이블 위에 떨어졌어요.',
+      isDoubles ? '랠리에서는 센터 라인과 상관없이 테이블 윗면 전체가 인이에요.' : '랠리에서는 테이블 윗면 전체가 인이에요.',
+      'ITTF 2.1 · 2.10', '테이블 위', false);
+  }
+
+  function ttBuild(svg){
+    const U = TT.U;
+    const W = TT.W * U, H = TT.HALF * U;
+    const ox = 0.1525 * U;
+    svg.setAttribute('viewBox', '-80 -78 780 720');
+    svg.innerHTML = '';
+    const defs = el('defs');
+    defs.innerHTML =
+      '<linearGradient id="floorG" x1="0" y1="0" x2="0.35" y2="1">' +
+        '<stop offset="0" stop-color="' + cssv('--court-hi') + '"/><stop offset="0.55" stop-color="' + cssv('--court-mid') + '"/><stop offset="1" stop-color="' + cssv('--court-lo') + '"/>' +
+      '</linearGradient>' +
+      '<pattern id="outHatch" width="26" height="26" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">' +
+        '<rect width="26" height="26" fill="rgba(5,20,15,.40)"/>' +
+        '<line x1="0" y1="0" x2="0" y2="26" stroke="rgba(255,140,120,.62)" stroke-width="3.4"/>' +
+      '</pattern>' +
+      '<filter id="glow" x="-40%" y="-40%" width="180%" height="180%">' +
+        '<feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>' +
+      '</filter>';
+    svg.appendChild(defs);
+    svg.appendChild(el('rect', {x:0, y:0, width:W, height:H, rx:4, fill:'url(#floorG)'}));
+    svg.appendChild(el('g', {id:'zones'}));
+
+    const g = el('g', {stroke:'#E8F6EF', 'stroke-linecap':'square'});
+    g.appendChild(el('line', {x1:0, y1:0, x2:W, y2:0, 'stroke-width':8}));
+    g.appendChild(el('line', {x1:0, y1:0, x2:0, y2:H, 'stroke-width':8}));
+    g.appendChild(el('line', {x1:W, y1:0, x2:W, y2:H, 'stroke-width':8}));
+    g.appendChild(el('line', {x1:TT.CX * U, y1:0, x2:TT.CX * U, y2:H, 'stroke-width':1.8, opacity:.9}));
+    svg.appendChild(g);
+
+    const netG = el('g');
+    netG.appendChild(el('rect', {x:-ox, y:H, width:W + 2 * ox, height:15, fill:'rgba(232,246,239,.30)'}));
+    for (let x = -ox; x <= W + ox; x += 18) netG.appendChild(el('line', {x1:x, y1:H, x2:x, y2:H + 15, stroke:'rgba(4,21,15,.30)', 'stroke-width':2}));
+    netG.appendChild(el('rect', {x:-ox, y:H, width:W + 2 * ox, height:15, fill:'none', stroke:'rgba(232,246,239,.75)', 'stroke-width':2}));
+    netG.appendChild(el('circle', {cx:-ox, cy:H + 7, r:6, fill:'#E8F6EF'}));
+    netG.appendChild(el('circle', {cx:W + ox, cy:H + 7, r:6, fill:'#E8F6EF'}));
+    svg.appendChild(netG);
+
+    const lab = el('g');
+    lab.appendChild(el('text', {x:W/2, y:-32, 'text-anchor':'middle', 'font-size':25}, '엔드 라인'));
+    lab.appendChild(el('text', {x:W/2, y:H + 62, 'text-anchor':'middle', 'font-size':23, 'class':'netLabel'}, '네트 15.25cm (이 선을 넘어야 인)'));
+    lab.appendChild(el('text', {x:-26, y:H/2, 'text-anchor':'middle', 'font-size':20, transform:'rotate(-90 -26 ' + (H/2) + ')'}, '사이드 라인'));
+    lab.appendChild(el('text', {x:TT.CX * U + 12, y:70, 'text-anchor':'start', 'font-size':18, 'class':'dim'}, '센터 라인 3mm'));
+    svg.appendChild(lab);
+
+    svg.appendChild(el('g', {id:'marks'}));
+  }
+
+  function ttZones(svg, st){
+    const zones = $('#zones', svg);
+    if (!zones) return;
+    zones.innerHTML = '';
+    const U = TT.U;
+    const W = TT.W * U, H = TT.HALF * U, cx = TT.CX * U;
+    const acc = cssv('--accent');
+    let r;
+    if (st.sit === 'serve' && st.mode === 'doubles'){
+      const leftTarget = st.side === 'right';
+      r = {x: leftTarget ? 0 : cx, y:0, w: cx, h: H};
+      const wx = leftTarget ? cx : 0;
+      zones.appendChild(el('rect', {x:wx, y:0, width:cx, height:H, fill:'url(#outHatch)'}));
+      zones.appendChild(el('text', {x:wx + cx/2, y:H/2 + 7, 'text-anchor':'middle', 'font-size':22, 'class':'hatchText'}, '대각선 아님'));
+      zones.appendChild(el('text', {x:cx + 12, y:H - 18, 'text-anchor':'start', 'font-size':16, 'class':'dim'}, '센터 라인 위는 인'));
+    } else {
+      r = {x:0, y:0, w:W, h:H};
+    }
+    zones.appendChild(el('rect', {x:r.x, y:r.y, width:r.w, height:r.h, fill:accA(.30), stroke:accA(.30), 'stroke-width':12}));
+    zones.appendChild(el('rect', {x:r.x, y:r.y, width:r.w, height:r.h, fill:accA(.26), stroke:acc, 'stroke-width':4, 'stroke-dasharray': st.sit === 'serve' ? '14 9' : '0'}));
+  }
+
+  function ttCriteria(st){
+    if (st.sit === 'serve' && st.mode === 'doubles'){
+      return '<b>서브</b> 오른쪽 하프 → <b>대각선</b> ' + (st.side === 'right' ? '(화면 왼쪽 하프)' : '(화면 오른쪽 하프)') +
+        ' <i class="dot"></i> <b>뒤</b> 엔드 라인 <i class="dot"></i> 센터 라인 위도 인';
+    }
+    if (st.sit === 'serve' && st.mode === 'singles'){
+      return '<b>옆</b> 사이드 라인 <i class="dot"></i> <b>뒤</b> 엔드 라인 <i class="dot"></i> 상대 하프 <b>어느 쪽이든 인</b>';
+    }
+    return '<b>옆</b> 사이드 라인 <i class="dot"></i> <b>뒤</b> 엔드 라인 <i class="dot"></i> 테이블 윗면 전체 (센터 라인 무관, 엣지 인 · 옆면 아웃)';
+  }
+
+  /* ── 탁구 서브·점수 탭 ─────────────────────────────────── */
+  function ttServerInfo(s){
+    const total = s.my + s.op;
+    const other = s.first === 'us' ? 'them' : 'us';
+    if (total < 20){
+      const block = Math.floor(total / 2);
+      return {server: block % 2 === 0 ? s.first : other, remain: 2 - (total % 2), deuce:false, total};
+    }
+    return {server: (total - 20) % 2 === 0 ? s.first : other, remain: 1, deuce:true, total};
+  }
+
+  function ttServeHtml(s){
+    const info = ttServerInfo(s);
+    const whoTxt = info.server === 'us' ? '우리' : '상대';
+    const total = info.total;
+    const over = (s.my >= 11 || s.op >= 11) && Math.abs(s.my - s.op) >= 2;
+    const winner = s.my > s.op ? '우리' : '상대';
+    let callout = '지금 서브 차례: <b>' + whoTxt + '</b> — 합계 ' + total + '점' +
+      (info.deuce ? ' (10-10 이후 듀스)' : '') + ' · 이번 차례 남은 포인트 <b>' + info.remain + '점</b> (' + (info.deuce ? '1점마다 교대' : '2점마다 교대') + ')<br>' +
+      (s.mode === 'doubles' ? '복식 서브: 오른쪽 하프 → 대각선 맞은편 상대의 오른쪽 하프' : '단식 서브: 상대 하프 어느 곳으로나 가능');
+    if (over) callout += '<br>게임 종료 — <b>' + winner + '</b> 승리! 0–0으로 되돌려 새 게임을 시작하세요.';
+    const acc = cssv('--accent');
+    return `
+    <div class="layout">
+      <div class="stack">
+        <div class="card score-card">
+          <div class="score-row">
+            <span class="who">내 점수<small>총점의 홀짝은 보지 않는다</small></span>
+            <div class="stepper">
+              <button type="button" data-act="myMinus" aria-label="내 점수 1점 줄이기">−</button>
+              <span class="val">${s.my}</span>
+              <button type="button" data-act="myPlus" aria-label="내 점수 1점 올리기">+</button>
+            </div>
+          </div>
+          <div class="score-row">
+            <span class="who">상대 점수<small>합계 = 내 점수 + 상대 점수</small></span>
+            <div class="stepper">
+              <button type="button" data-act="opMinus" aria-label="상대 점수 1점 줄이기">−</button>
+              <span class="val">${s.op}</span>
+              <button type="button" data-act="opPlus" aria-label="상대 점수 1점 올리기">+</button>
+            </div>
+          </div>
+          <div class="call-big">
+            <span class="num">${s.my}</span><span class="num dim">–</span><span class="num dim">${s.op}</span>
+            <span class="lbl"><b>지금 서버: ${whoTxt}</b><br>합계 ${total}점 · 남은 ${info.remain}점 ${info.deuce ? '(득점 시 1점씩 교대)' : '(2점마다 교대)'}</span>
+          </div>
+          <div class="ctrl-row" style="margin-top:10px;gap:8px">
+            <div class="ctrl" style="flex:1 1 130px">
+              <span class="ctrl-label">경기 시작 서버</span>
+              <div class="seg" role="group" aria-label="경기 시작 서버">
+                <button type="button" data-act="first" data-val="us" aria-pressed="${s.first === 'us'}">우리</button>
+                <button type="button" data-act="first" data-val="them" aria-pressed="${s.first === 'them'}">상대</button>
+              </div>
+            </div>
+            <div class="ctrl" style="flex:1 1 130px">
+              <span class="ctrl-label">경기 방식</span>
+              <div class="seg" role="group" aria-label="경기 방식">
+                <button type="button" data-act="mode" data-val="singles" aria-pressed="${s.mode === 'singles'}">단식</button>
+                <button type="button" data-act="mode" data-val="doubles" aria-pressed="${s.mode === 'doubles'}">복식</button>
+              </div>
+            </div>
+          </div>
+          <div class="serve-callout">${callout}</div>
+          <p class="serve-note">점수를 올리면 <b>2점마다 서브가 바뀌고</b>, <b>10-10 듀스부터는 1점마다</b> 바뀝니다. 서브는 자기 코트에 한 번, 네트를 넘어 상대 코트에 한 번 — 두 번 바운드해야 해요.</p>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn ghost" type="button" data-act="reset" style="padding:9px 14px;font-size:12.5px">0–0으로 되돌리기</button>
+          </div>
+        </div>
+
+        <div class="card rule-card">
+          <h3><span class="k">점수</span> 게임은 몇 점까지?</h3>
+          <ul class="rule-list">
+            <li><i class="b"></i><span>게임 승리 — 먼저 <b>11점</b> (10-10이면 <b>2점 차</b>)</span></li>
+            <li><i class="b"></i><span>서브 교대 — <b>2점마다</b> 서브 교대</span></li>
+            <li><i class="b"></i><span>듀스 — <b>10-10</b>부터는 <b>1점마다</b> 서브 교대</span></li>
+            <li><i class="b"></i><span>경기 — 보통 <b>5게임 3선승</b> 또는 <b>7게임 4선승</b></span></li>
+            <li><i class="b"></i><span>게임을 이기면 다음 게임은 <b>서버를 맞바꿔요</b></span></li>
+            <li><i class="b"></i><span>복식 서브 — <b>오른쪽 하프 → 대각선 오른쪽 하프</b></span></li>
+          </ul>
+          <p class="small-note">ITTF Laws of Table Tennis 2.13 (Order of service) · 2.1.3 (센터 라인).</p>
+        </div>
+      </div>
+
+      <div class="card serve-court-card">
+        <div class="serve-box">
+          <svg id="courtFull" role="img" aria-label="탁구 테이블 전체 도해. 지금 서버와 복식 대각선 서브 구역을 표시합니다."></svg>
+        </div>
+        <div class="serve-legend">
+          <span><i style="background:${accA(.55)};border:1px solid ${acc}"></i>서버 하프 / 목표 하프</span>
+          <span><i style="background:rgba(255,255,255,.18)"></i>나머지 테이블</span>
+          <span><i style="background:#FFC24A"></i>서브 방향</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rules-grid">
+      <div class="card rule-card">
+        <h3><span class="k">서브</span> 합법적인 서브 4가지</h3>
+        <ul class="rule-list">
+          <li><i class="b"></i><span>공은 <b>정지한 오픈 손바닥</b> 위에서 <b>거의 수직으로 16cm 이상</b> 올렸다가 떨어뜨리며 쳐요.</span></li>
+          <li><i class="b"></i><span>시작부터 칠 때까지 <b>공은 테이블 위·엔드 라인 뒤</b>,
+            상대에게 숨기지 않아야 해요.</span></li>
+          <li><i class="b"></i><span>서브는 <b>내 코트에 한 번 → 네트를 넘어 상대 코트에 한 번</b> 닿아야 해요.</span></li>
+          <li><i class="b"></i><span>서브가 네트에 닿고 그 밖의 조건을 다 갖췄으면 <b>렛(다시 서브)</b>. 네트에 걸리면 실점.</span></li>
+        </ul>
+        <p class="small-note">ITTF 2.6.1 · 2.6.2 · 2.6.4 · 2.9.</p>
+      </div>
+
+      <div class="card rule-card">
+        <h3><span class="k">복식</span> 서브 순서와 대각선</h3>
+        <ul class="rule-list">
+          <li><i class="b"></i><span>서브는 <b>오른쪽 하프에서 대각선 맞은편 오른쪽 하프</b>로만! 같은 쪽 하프는 아웃.</span></li>
+          <li><i class="b"></i><span><b>센터 라인은 오른쪽 하프의 일부</b> — 공이 센터 라인에 닿으면 인!</span></li>
+          <li><i class="b"></i><span>서브 2점 후에 서버와 리시버가 모두 바뀌어요: A→X, X→B, B→Y, Y→A …</span></li>
+          <li><i class="b"></i><span>랠리에서는 순서대로 네 명이 차례로 치기만 하면 되고, <b>위치 제한은 없어요</b>.</span></li>
+        </ul>
+        <p class="small-note">ITTF 2.1.3 · 2.6.3 · 2.8.</p>
+      </div>
+
+      <div class="card rule-card">
+        <h3><span class="k">주의</span> 엣지·옆면·프리핸드</h3>
+        <ul class="rule-list">
+          <li><i class="b amber"></i><span><b>윗면 모서리(엣지)에 걸치면 인</b>, <b>수직 옆면(사이드)은 아웃</b>.
+            공이 위로 올라가 떨어지는 각도는 엣지, 아래로 떨어지는 각도는 옆면인 경우가 많아요.</span></li>
+          <li><i class="b amber"></i><span>랠리 중 <b>프리핸드(라켓 없는 손)</b>로 플레이 면을 짚으면 실점!</span></li>
+          <li><i class="b amber"></i><span>테이블을 움직이거나 네트를 건드려도 실점. 공이 두 번 바운드되기 전에 쳐야 해요.</span></li>
+        </ul>
+        <p class="small-note">ITTF 2.1 · 2.10.</p>
+      </div>
+    </div>`;
+  }
+
+  function ttServeAct(s, act, val){
+    switch (act){
+      case 'myPlus': s.my = clamp(s.my + 1, 0, 15); break;
+      case 'myMinus': s.my = clamp(s.my - 1, 0, 15); break;
+      case 'opPlus': s.op = clamp(s.op + 1, 0, 15); break;
+      case 'opMinus': s.op = clamp(s.op - 1, 0, 15); break;
+      case 'first': s.first = val; break;
+      case 'mode': s.mode = val; break;
+      case 'reset': s.my = 0; s.op = 0; s.first = 'us'; break;
+    }
+  }
+
+  function ttDrawFull(s){
+    const svg = $('#courtFull');
+    if (!svg) return;
+    const U = TT.U, W = TT.W * U, L = TT.HALF * 2 * U, N = TT.HALF * U, cx = TT.CX * U;
+    const ox = 0.1525 * U;
+    svg.setAttribute('viewBox', '-80 -110 830 1350');
+    svg.innerHTML = '';
+    const defs = el('defs');
+    defs.innerHTML =
+      '<linearGradient id="floorG2" x1="0" y1="0" x2="0.4" y2="1">' +
+        '<stop offset="0" stop-color="' + cssv('--court-hi') + '"/><stop offset="0.5" stop-color="' + cssv('--court-mid') + '"/><stop offset="1" stop-color="' + cssv('--court-lo') + '"/>' +
+      '</linearGradient>' +
+      '<marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">' +
+        '<path d="M0 0 L10 5 L0 10 z" fill="#FFC24A"/></marker>';
+    svg.appendChild(defs);
+    svg.appendChild(el('rect', {x:0, y:0, width:W, height:L, rx:5, fill:'url(#floorG2)'}));
+
+    const g = el('g', {stroke:'#E8F6EF', 'stroke-linecap':'square'});
+    g.appendChild(el('line', {x1:0, y1:0, x2:W, y2:0, 'stroke-width':8}));
+    g.appendChild(el('line', {x1:0, y1:L, x2:W, y2:L, 'stroke-width':8}));
+    g.appendChild(el('line', {x1:0, y1:0, x2:0, y2:L, 'stroke-width':8}));
+    g.appendChild(el('line', {x1:W, y1:0, x2:W, y2:L, 'stroke-width':8}));
+    g.appendChild(el('line', {x1:cx, y1:0, x2:cx, y2:L, 'stroke-width':1.8, opacity:.9}));
+    svg.appendChild(g);
+
+    const netG = el('g');
+    netG.appendChild(el('rect', {x:-ox, y:N - 7, width:W + 2 * ox, height:14, fill:'rgba(232,246,239,.32)'}));
+    for (let x = -ox; x <= W + ox; x += 16) netG.appendChild(el('line', {x1:x, y1:N - 7, x2:x, y2:N + 7, stroke:'rgba(4,21,15,.32)', 'stroke-width':2}));
+    netG.appendChild(el('rect', {x:-ox, y:N - 7, width:W + 2 * ox, height:14, fill:'none', stroke:'rgba(232,246,239,.8)', 'stroke-width':2}));
+    svg.appendChild(netG);
+
+    const lab = el('g');
+    lab.appendChild(el('text', {x:cx, y:-64, 'text-anchor':'middle', 'font-size':27, fill:'rgba(255,255,255,.72)'}, '상대 코트'));
+    lab.appendChild(el('text', {x:cx, y:L + 118, 'text-anchor':'middle', 'font-size':27, fill:'rgba(255,255,255,.75)'}, '내 코트'));
+    lab.appendChild(el('text', {x:W + ox + 12, y:N + 7, 'text-anchor':'start', 'font-size':20, fill:cssv('--accent')}, '네트'));
+    svg.appendChild(lab);
+
+    const zones = el('g', {id:'zonesFull'});
+    svg.appendChild(zones);
+    const acc = cssv('--accent');
+    const info = ttServerInfo(s);
+    const serverIsUs = info.server === 'us';
+    const doubles = s.mode === 'doubles';
+
+    let sdot, tcenter, tbox, shbox = null;
+    const topCenter = {x: cx, y: N/2};
+    const botCenter = {x: cx, y: N + N/2};
+    if (!doubles){
+      tbox = serverIsUs ? {x:0, y:0, w:W, h:N} : {x:0, y:N, w:W, h:N};
+      tcenter = serverIsUs ? topCenter : botCenter;
+      sdot = serverIsUs ? {x: cx, y: L + 55} : {x: cx, y: -55};
+    } else {
+      if (serverIsUs){
+        shbox = {x: cx, y: N, w: cx, h: N};      // 내 오른쪽 하프
+        tbox = {x: 0, y: 0, w: cx, h: N};         // 상대 오른쪽 하프 = 화면 왼쪽
+        sdot = {x: cx + cx/2, y: L + 55};
+      } else {
+        shbox = {x: 0, y: 0, w: cx, h: N};        // 상대 오른쪽 하프 = 화면 왼쪽
+        tbox = {x: cx, y: N, w: cx, h: N};         // 내 오른쪽 하프 = 화면 오른쪽
+        sdot = {x: cx/2, y: -55};
+      }
+      tcenter = {x: tbox.x + cx/2, y: tbox.y + N/2};
+    }
+
+    if (shbox) zones.appendChild(el('rect', {x:shbox.x, y:shbox.y, width:shbox.w, height:shbox.h, fill:accA(.20), stroke:accA(.7), 'stroke-width':3, 'stroke-dasharray':'12 8'}));
+    zones.appendChild(el('rect', {x:tbox.x, y:tbox.y, width:tbox.w, height:tbox.h, fill:accA(.30), stroke:acc, 'stroke-width':4}));
+
+    zones.appendChild(el('text', {x:sdot.x, y:sdot.y - 26, 'text-anchor':'middle', 'font-size':24, fill:'#EAFFD9', 'font-weight':800}, '서버'));
+    zones.appendChild(el('text', {x:tcenter.x, y:tcenter.y - 24, 'text-anchor':'middle', 'font-size':24, fill:'#EAFFD9', 'font-weight':800}, '리시버'));
+    zones.appendChild(el('circle', {cx:sdot.x, cy:sdot.y, r:11, fill:'#FFC24A', stroke:'#08251C', 'stroke-width':3}));
+    zones.appendChild(el('circle', {cx:tcenter.x, cy:tcenter.y, r:11, fill:acc, stroke:'#08251C', 'stroke-width':3}));
+
+    const dx = tcenter.x - sdot.x, dy = tcenter.y - sdot.y;
+    const len = Math.hypot(dx, dy) || 1;
+    const trim = 24;
+    const ax2 = sdot.x + dx / len * trim, ay2 = sdot.y + dy / len * trim;
+    const bx2 = tcenter.x - dx / len * (trim + 6), by2 = tcenter.y - dy / len * (trim + 6);
+    const mx = (ax2 + bx2) / 2, my = (ay2 + by2) / 2;
+    zones.appendChild(el('path', {
+      d:'M' + ax2 + ' ' + ay2 + ' Q' + (mx + 30) + ' ' + my + ' ' + bx2 + ' ' + by2,
+      fill:'none', stroke:'#FFC24A', 'stroke-width':4, 'stroke-linecap':'round',
+      'marker-end':'url(#arrowHead)', 'stroke-dasharray':'14 9', opacity:.95
+    }));
+  }
+
+  SPORTS.tabletennis = {
+    name:'탁구', emoji:'🏓',
+    ruleSource:'ITTF Statutes 2026 (2026-01-01 시행) · Laws of Table Tennis (2.1 테이블 · 2.6 서브 · 2.9 렛 · 2.10 득점)',
+    court:{
+      U: TT.U,
+      clickBounds:{x0:-0.12, x1:TT.W + 0.12, y0:-0.10, y1:TT.HALF + 0.10},
+      title:'탁구대를 눌러 판정 받기',
+      tag:'상대 코트 쪽 · 탭/클릭',
+      sub:'아래는 <b>네트 건너편 상대 코트</b>예요. 단식 랠리는 테이블 전체가 인! <b>복식 서브</b>는 오른쪽 하프 → 대각선 오른쪽 하프로만 가야 하고, 센터 라인 위는 인이에요. <b>모서리(엣지)는 인, 옆면은 아웃!</b>',
+      foot:'2.74m × 1.525m · 네트 15.25cm · 센터 라인 3mm (실제 비율)',
+      ball:'pingball',
+      lineTxt:'엣지·라인 위 = 인',
+      idle:{headline:'탁구대 안 아무 곳이나 눌러 보세요', why:'공이 떨어진 자리를 누르면 그 자리의 판정과 이유가 바로 나옵니다.'},
+      state:{mode:'singles', sit:'rally', side:'right', pt:null},
+      controls:[
+        {key:'mode', label:'경기 방식', opts:[{v:'singles', t:'단식'}, {v:'doubles', t:'복식'}]},
+        {key:'sit', label:'상황', opts:[{v:'rally', t:'랠리 중'}, {v:'serve', t:'서브할 때'}]}
+      ],
+      presets:[
+        {xm: 0.012, ym: 0.30, t:'모서리 (엣지)', s:'윗면 모서리 = 인'},
+        {xm: -0.05, ym: 0.60, t:'옆면 (사이드)', s:'수직 옆면 = 아웃'},
+        {xm: 0.7625, ym: 0.70, t:'센터 라인 위', s:'복식 서브도 인'},
+        {xm: 1.12, ym: 0.70, t:'오른쪽 하프 안쪽', s:'복식 서브: 대각선 아니면 아웃'},
+        {xm: 0.45, ym: 0.0, t:'엔드 라인 위', s:'라인 위 = 인'}
+      ],
+      legend:[
+        {cls:'sw in', t:'지금 인(유효)인 구역'},
+        {cls:'sw out', t:'떨어지면 아웃인 구역'},
+        {cls:'sw', style:'background:#F6FCF9', t:'테이블 라인·엣지 (닿으면 인)'}
+      ],
+      refTitle:'네 가지 조합 비교',
+      refHead:['상황', '받아도 되는 곳', '주의'],
+      refRows:[
+        {key:'singles-rally', cells:['단식 랠리', '테이블 전체', '센터 라인 무관']},
+        {key:'singles-serve', cells:['단식 서브', '상대 하프 전체', '어느 쪽이든 인']},
+        {key:'doubles-rally', cells:['복식 랠리', '테이블 전체', '센터 라인 무관']},
+        {key:'doubles-serve', cells:['복식 서브', '대각선 오른쪽 하프만', '센터 라인 위도 인']}
+      ],
+      refKey: st => st.mode + '-' + st.sit,
+      sideNote:'서브는 자기 코트에 한 번, 상대 코트에 한 번 — 두 번 바운드해야 해요(그림은 상대 코트의 2번째 바운드). <b>엣지 인 · 옆면 아웃</b>을 꼭 기억하세요!',
+      build: ttBuild,
+      zones: ttZones,
+      judge: ttJudge,
+      criteria: ttCriteria,
+      labelOf(st){
+        const m = st.mode === 'singles' ? '단식' : '복식';
+        const s = st.sit === 'rally' ? '랠리' : ('서브 · ' + (st.side === 'right' ? '오른쪽 하프에서' : '왼쪽 하프에서'));
+        return m + ' · ' + s;
+      },
+      posTxt(st, xm, ym){
+        return '네트에서 ' + n2(TT.HALF - ym) + 'm · 왼쪽 라인에서 ' + n2(xm) + 'm';
+      }
+    },
+    serve:{
+      title:'2점마다 서브가 바뀝니다',
+      tag:'10-10부터는 1점마다',
+      sub:'점수를 올리면 지금 누구 서브 차례인지, 복식에서 어느 하프로 서브해야 하는지 바로 보여요. 첫 <b>11점</b>(2점 차)이면 게임.',
+      state:{my:0, op:0, first:'us', mode:'singles'},
+      html(){ return ttServeHtml(this.state); },
+      draw(){ ttDrawFull(this.state); },
+      act(act, val){ ttServeAct(this.state, act, val); }
+    },
+    quiz:{
+      title:'탁구에서 제일 많이 싸우는 5문제',
+      sub:'입문자끼리 가장 자주 부딪히는 상황만 모았어요. 틀려도 괜찮습니다. 해설에 근거 조항까지 붙여 두었어요.',
+      state:{i:0, score:0, answered:false},
+      items:[
+        {
+          q:'공이 테이블의 윗면 모서리(엣지)에 살짝 스치고 넘어가 떨어졌어요. 인일까요, 아웃일까요?',
+          sub:'엣지 vs 옆면, 가장 많이 갈리는 지점',
+          opts:[
+            {t:'인 — 윗면 모서리(엣지)는 플레이 면의 일부', ok:true},
+            {t:'아웃 — 모서리에 맞았으니 코트 밖', ok:false},
+            {t:'렛 — 다시 한다', ok:false}
+          ],
+          why:'플레이 면은 테이블 윗면과 그 윗면 모서리(엣지)까지예요. 엣지에 스쳐 공이 넘어갔으면 인이에요. 반대로 테이블의 수직 옆면(사이드)에 맞으면 아웃입니다.',
+          law:'ITTF 2.1 · 2.10'
+        },
+        {
+          q:'서브한 공이 네트에 맞고 넘어가 상대 코트에 떨어졌어요.',
+          sub:'네트에 닿았으니 반칙일까요?',
+          opts:[
+            {t:'렛 — 점수 없이 그 서브를 다시', ok:true},
+            {t:'폴트 — 네트에 닿았으니 실점', ok:false},
+            {t:'그대로 계속 — 정상 서브', ok:false}
+          ],
+          why:'서브가 네트에 닿았지만 그 밖의 조건을 모두 갖췄다면 렛이에요. 점수 없이 그 서브를 다시 합니다. (단, 랠리 중 공이 네트에 맞고 들어가는 건 그대로 계속!)',
+          law:'ITTF 2.9'
+        },
+        {
+          q:'랠리 중에 균형을 잡으려고 라켓을 잡지 않은 손(프리핸드)으로 테이블을 짚었어요.',
+          sub:'공은 살아 있고, 넘어가긴 했어요',
+          opts:[
+            {t:'실점 — 프리핸드로 플레이 면을 짚으면 상대가 포인트', ok:true},
+            {t:'괜찮음 — 균형만 잡으면 됨', ok:false},
+            {t:'렛 — 다시 한다', ok:false}
+          ],
+          why:'공이 살아 있을 때 프리핸드(또는 그 손가락)로 플레이 면을 짚으면 상대가 포인트를 얻어요. 테이블을 움직이거나 네트를 건드려도 실점입니다.',
+          law:'ITTF 2.10'
+        },
+        {
+          q:'내가 친 공이 상대 코트에 한 번 바운드됐고, 상대가 치기 전에 두 번째도 바운드됐어요.',
+          sub:'공이 두 번 튀었을 때',
+          opts:[
+            {t:'내가 포인트', ok:true},
+            {t:'내 실점', ok:false},
+            {t:'렛 — 다시 한다', ok:false}
+          ],
+          why:'상대는 공이 두 번째 바운드되기 전에 되돌려야 합니다. 공이 자기 코트에서 두 번 바운드되면 친 쪽이 포인트를 가져가요.',
+          law:'ITTF 2.10'
+        },
+        {
+          q:'서브할 때 공을 거의 5cm만 살짝 던지고 쳤어요.',
+          sub:'토스 높이, 얼마나 올려야 할까요?',
+          opts:[
+            {t:'폴트 — 공은 거의 수직으로 16cm 이상 올려야 해요', ok:true},
+            {t:'괜찮음 — 높이 제한은 없다', ok:false},
+            {t:'렛 — 다시 서브', ok:false}
+          ],
+          why:'서브는 정지한 오픈 손바닥 위에서 공을 거의 수직으로 16cm 이상 올렸다가 떨어지는 동안 쳐야 해요. 높이가 모자라거나 회전을 주면 폴트예요.',
+          law:'ITTF 2.6.2 · 2.6.4'
+        }
+      ]
+    }
+  };
+
+  /* ══════════════════════════════════════════════════════════════
+     🎾 테니스 (ITF Rules of Tennis 2026)
+     ══════════════════════════════════════════════════════════════ */
+  const TN = { W:10.97, HALF:11.885, ALLEY:1.37, SVC:6.40, SVCY:5.485, CX:5.485, U:55, TOL:0.06 };
+
+  function tnLineHit(xm, ym){
+    const T = TN.TOL;
+    const near = (v, t) => Math.abs(v - t) <= T;
+    if (near(ym, 0)) return '베이스라인';
+    if (near(ym, TN.SVCY)) return '서비스 라인';
+    if (near(xm, TN.ALLEY) || near(xm, TN.W - TN.ALLEY)) return '단식 사이드 라인';
+    if (near(xm, 0) || near(xm, TN.W)) return '복식 사이드 라인';
+    if (near(xm, TN.CX)) return '센터 서비스 라인';
+    return null;
+  }
+
+  function tnJudge(st, xm, ym){
+    const T = TN.TOL;
+    const S = st.mode === 'singles';
+    const near = (v, t) => Math.abs(v - t) <= T;
+    const out = (headline, why, law, tag) => ({ok:false, headline, why, law, tag, line:false});
+    const inn = (headline, why, law, tag, onLine) => ({ok:true, headline, why, law, tag, line:!!onLine});
+
+    /* ── 서브 ─────────────────────────────────────────────── */
+    if (st.sit === 'serve'){
+      if (ym > TN.HALF + T)
+        return out('네트를 넘지 못했어요 — 서브 폴트!',
+          '서브는 네트를 넘어 대각선 맞은편 서비스 박스에 떨어져야 해요. 네트에 걸리면 폴트입니다.',
+          'ITF Rules 17', '서브 폴트');
+      if (ym < TN.SVCY - T)
+        return out('서비스 라인을 넘어갔어요 — 롱 아웃(폴트)!',
+          '서브는 네트에서 6.40m 지점의 서비스 라인까지, 서비스 박스 안에 떨어져야 해요. 서비스 라인 뒤라면 어디든 롱 아웃입니다.',
+          'ITF Rules 1 · 17', '서비스 박스 밖');
+      if (xm < TN.ALLEY - T || xm > TN.W - TN.ALLEY + T)
+        return out('서비스 박스 옆으로 벗어났어요 — 폴트!',
+          '서비스 박스는 단식 사이드 라인(폭 8.23m) 안쪽만이에요. 복식 골목(알리)은 서브에서는 절대 인이 될 수 없어요.',
+          'ITF Rules 1 · 17', '골목(알리)은 서브 아웃');
+      const targetLeft = st.side === 'right';   // 내 오른쪽(듀스)에서 서브 → 상대의 오른쪽 = 화면 왼쪽
+      const wrongHalf = targetLeft ? (xm > TN.CX + T) : (xm < TN.CX - T);
+      if (wrongHalf)
+        return out('대각선 반대편 서비스 박스가 아니에요.',
+          '서브는 센터 서비스 라인을 사이에 두고 대각선 맞은편 서비스 박스로만 보내야 해요. 같은 쪽 박스에 떨어지면 폴트!',
+          'ITF Rules 17', '대각선 아님');
+      const line = tnLineHit(xm, ym);
+      if (line)
+        return inn('라인 위에 떨어졌어요 → 인!',
+          '라인은 그 라인이 경계를 짓는 코트의 일부예요. 공이 ' + line + '에 닿았으니 서비스 박스 안, 인이에요.',
+          'ITF Rules 12', line + ' 위', true);
+      return inn('인! 서비스 박스 안에 정확히 들어갔어요.',
+        '서브는 대각선 맞은편 서비스 박스에 한 번 바운드로 떨어져야 해요. 이제 리시버가 바운드 후에 받아칩니다.',
+        'ITF Rules 17', '서비스 박스 안', false);
+    }
+
+    /* ── 랠리 ─────────────────────────────────────────────── */
+    if (ym < -T)
+      return out('베이스라인을 넘어갔어요 — 롱 아웃!',
+        '랠리 중에도 코트 맨 뒤 경계선(베이스라인, 23.77m)을 넘으면 아웃이에요. 단식·복식 공통!',
+        'ITF Rules 1 · 24', '롱 아웃');
+    if (ym > TN.HALF + T)
+      return out('네트를 넘지 못했어요.',
+        '상대 코트로 넘어가지 못하고 네트에 걸리거나 이쪽으로 떨어지면 실점이에요.',
+        'ITF Rules 24', '네트 못 넘음');
+    if (xm < -T || xm > TN.W + T)
+      return out('코트 맨 바깥선을 넘어갔어요.',
+        '복식 사이드 라인(폭 10.97m)보다 밖이면 단식·복식 모두 아웃이에요.',
+        'ITF Rules 1 · 24', '코트 밖');
+    if (S && (xm < TN.ALLEY - T || xm > TN.W - TN.ALLEY + T))
+      return out('단식에서는 복식 골목(알리)이 아웃이에요.',
+        '단식 랠리는 안쪽 사이드 라인(폭 8.23m) 안쪽만 인이에요. 같은 자리도 복식 랠리에서는 인이에요!',
+        'ITF Rules 1 · 24', '복식 골목(알리)');
+
+    const line = tnLineHit(xm, ym);
+    if (line)
+      return inn('라인 위에 떨어졌어요 → 인!',
+        '라인은 그 라인이 경계를 짓는 코트의 일부예요. 공이 ' + line + '에 닿았으니 인이에요.',
+        'ITF Rules 12', line + ' 위', true);
+
+    if (S)
+      return inn('인! 단식 랠리 구역 안이에요.',
+        '옆은 안쪽 사이드 라인(8.23m), 뒤는 베이스라인까지 — 서비스 라인과 센터 서비스 라인은 랠리에서는 그냥 코트 위의 선이에요.',
+        'ITF Rules 1 · 12', '단식 랠리 구역', false);
+
+    const inAlley = xm < TN.ALLEY || xm > TN.W - TN.ALLEY;
+    return inn('인! 복식 랠리는 코트 전체가 인이에요.',
+      inAlley ? '복식에서는 양옆 골목(알리)까지 다 인이에요! 서브일 때만 골목이 아웃이 됩니다.'
+              : '바깥 사이드 라인(10.97m)과 베이스라인까지, 코트 전체가 인이에요.',
+      'ITF Rules 1 · 12', '복식 랠리 구역', false);
+  }
+
+  function tnBuild(svg){
+    const U = TN.U;
+    const W = TN.W * U, H = TN.HALF * U;
+    svg.setAttribute('viewBox', '-70 -78 800 838');
+    svg.innerHTML = '';
+    const defs = el('defs');
+    defs.innerHTML =
+      '<linearGradient id="floorG" x1="0" y1="0" x2="0.35" y2="1">' +
+        '<stop offset="0" stop-color="' + cssv('--court-hi') + '"/><stop offset="0.55" stop-color="' + cssv('--court-mid') + '"/><stop offset="1" stop-color="' + cssv('--court-lo') + '"/>' +
+      '</linearGradient>' +
+      '<pattern id="outHatch" width="26" height="26" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">' +
+        '<rect width="26" height="26" fill="rgba(5,20,15,.40)"/>' +
+        '<line x1="0" y1="0" x2="0" y2="26" stroke="rgba(255,140,120,.62)" stroke-width="3.4"/>' +
+      '</pattern>' +
+      '<filter id="glow" x="-40%" y="-40%" width="180%" height="180%">' +
+        '<feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>' +
+      '</filter>';
+    svg.appendChild(defs);
+    svg.appendChild(el('rect', {x:0, y:0, width:W, height:H, rx:4, fill:'url(#floorG)'}));
+    svg.appendChild(el('g', {id:'zones'}));
+
+    const g = el('g', {stroke:'#E8F6EF', 'stroke-width':3.2, 'stroke-linecap':'square'});
+    const line = (x1, y1, x2, y2) => g.appendChild(el('line', {x1, y1, x2, y2}));
+    line(0, 0, W, 0);
+    line(0, 0, 0, H); line(W, 0, W, H);
+    line(TN.ALLEY * U, 0, TN.ALLEY * U, H); line(W - TN.ALLEY * U, 0, W - TN.ALLEY * U, H);
+    line(TN.ALLEY * U, TN.SVCY * U, W - TN.ALLEY * U, TN.SVCY * U);
+    line(TN.CX * U, TN.SVCY * U, TN.CX * U, H);
+    line(TN.CX * U, 0, TN.CX * U, 0.14 * U);
+    svg.appendChild(g);
+
+    const netG = el('g');
+    const nx0 = -0.914 * U, nx1 = W + 0.914 * U;
+    netG.appendChild(el('rect', {x:nx0, y:H, width:nx1 - nx0, height:15, fill:'rgba(232,246,239,.30)'}));
+    for (let x = nx0; x <= nx1; x += 17) netG.appendChild(el('line', {x1:x, y1:H, x2:x, y2:H + 15, stroke:'rgba(4,21,15,.30)', 'stroke-width':2}));
+    netG.appendChild(el('rect', {x:nx0, y:H, width:nx1 - nx0, height:15, fill:'none', stroke:'rgba(232,246,239,.75)', 'stroke-width':2}));
+    netG.appendChild(el('circle', {cx:nx0, cy:H + 7, r:6, fill:'#E8F6EF'}));
+    netG.appendChild(el('circle', {cx:nx1, cy:H + 7, r:6, fill:'#E8F6EF'}));
+    svg.appendChild(netG);
+
+    const lab = el('g');
+    lab.appendChild(el('text', {x:W/2, y:-32, 'text-anchor':'middle', 'font-size':25}, '베이스라인'));
+    lab.appendChild(el('text', {x:W/2, y:H + 62, 'text-anchor':'middle', 'font-size':23, 'class':'netLabel'}, '네트 (이 선을 넘어야 인)'));
+    lab.appendChild(el('text', {x:W + 14, y:TN.SVCY * U + 7, 'text-anchor':'start', 'font-size':19}, '서비스 라인'));
+    lab.appendChild(el('text', {x:-26, y:H/2, 'text-anchor':'middle', 'font-size':20, transform:'rotate(-90 -26 ' + (H/2) + ')'}, '복식 골목(알리)'));
+    svg.appendChild(lab);
+
+    svg.appendChild(el('g', {id:'marks'}));
+  }
+
+  function tnZones(svg, st){
+    const zones = $('#zones', svg);
+    if (!zones) return;
+    zones.innerHTML = '';
+    const U = TN.U;
+    const W = TN.W * U, H = TN.HALF * U;
+    const ax = TN.ALLEY * U, cx = TN.CX * U, sy = TN.SVCY * U;
+    const boxW = cx - ax, boxH = H - sy;
+    const S = st.mode === 'singles';
+    const acc = cssv('--accent');
+    let r;
+    if (st.sit === 'serve'){
+      const leftTarget = st.side === 'right';
+      r = {x: leftTarget ? ax : cx, y: sy, w: boxW, h: boxH};
+      const wx = leftTarget ? cx : ax;
+      zones.appendChild(el('rect', {x:wx, y:sy, width:boxW, height:boxH, fill:'url(#outHatch)'}));
+      zones.appendChild(el('text', {x:wx + boxW/2, y:sy + boxH/2 + 7, 'text-anchor':'middle', 'font-size':20, 'class':'hatchText'}, '대각선 아님'));
+      zones.appendChild(el('rect', {x:0, y:0, width:W, height:sy, fill:'url(#outHatch)'}));
+      zones.appendChild(el('text', {x:W/2, y:sy/2 + 7, 'text-anchor':'middle', 'font-size':20, 'class':'hatchText'}, '서비스 라인 밖 · 롱 아웃'));
+      zones.appendChild(el('rect', {x:0, y:0, width:ax, height:H, fill:'url(#outHatch)'}));
+      zones.appendChild(el('rect', {x:W - ax, y:0, width:ax, height:H, fill:'url(#outHatch)'}));
+      zones.appendChild(el('text', {x:ax/2, y:H/2, 'text-anchor':'middle', 'font-size':17, 'class':'hatchText', transform:'rotate(-90 ' + (ax/2) + ' ' + (H/2) + ')'}, '골목'));
+      zones.appendChild(el('text', {x:W - ax/2, y:H/2, 'text-anchor':'middle', 'font-size':17, 'class':'hatchText', transform:'rotate(-90 ' + (W - ax/2) + ' ' + (H/2) + ')'}, '골목'));
+    } else {
+      if (S){
+        zones.appendChild(el('rect', {x:0, y:0, width:ax, height:H, fill:'url(#outHatch)'}));
+        zones.appendChild(el('rect', {x:W - ax, y:0, width:ax, height:H, fill:'url(#outHatch)'}));
+      }
+      r = {x: S ? ax : 0, y:0, w: S ? W - 2 * ax : W, h:H};
+    }
+    zones.appendChild(el('rect', {x:r.x, y:r.y, width:r.w, height:r.h, fill:accA(.30), stroke:accA(.30), 'stroke-width':12}));
+    zones.appendChild(el('rect', {x:r.x, y:r.y, width:r.w, height:r.h, fill:accA(.26), stroke:acc, 'stroke-width':4, 'stroke-dasharray': st.sit === 'serve' ? '14 9' : '0'}));
+  }
+
+  function tnCriteria(st){
+    if (st.sit === 'serve'){
+      return '<b>서브 박스</b> 폭 4.115m <i class="dot"></i> <b>뒤</b> 서비스 라인(네트에서 6.40m) <i class="dot"></i> <b>대각선</b> ' +
+        (st.side === 'right' ? '(화면 왼쪽 박스)' : '(화면 오른쪽 박스)') + ' <i class="dot"></i> 골목·알리는 서브에서 아웃';
+    }
+    if (st.mode === 'singles') return '<b>옆</b> 안쪽 사이드 라인(폭 8.23m) <i class="dot"></i> <b>뒤</b> 베이스라인(23.77m)';
+    return '<b>옆</b> 바깥 사이드 라인(폭 10.97m) <i class="dot"></i> <b>뒤</b> 베이스라인';
+  }
+
+  /* ── 테니스 서브·점수 탭 ─────────────────────────────── */
+  const TN_NAMES = ['0', '15', '30', '40'];
+  function tnCall(a, b){
+    let me, op, state;
+    if (a >= 3 && b >= 3){
+      if (a === b){ me = '40'; op = '40'; state = '듀스'; }
+      else if (a === b + 1){ me = '애드'; op = '40'; state = '내 쪽 애드밴티지'; }
+      else if (b === a + 1){ me = '40'; op = '애드'; state = '상대 쪽 애드밴티지'; }
+      else if (a >= b + 2){ me = '게임'; op = '40'; state = '게임 종료 — 내가 이겼어요'; }
+      else { me = '40'; op = '게임'; state = '게임 종료 — 상대가 이겼어요'; }
+    } else if (a >= 4){ me = '게임'; op = TN_NAMES[b] || '40'; state = '게임 종료 — 내가 이겼어요'; }
+    else if (b >= 4){ me = TN_NAMES[a] || '40'; op = '게임'; state = '게임 종료 — 상대가 이겼어요'; }
+    else {
+      me = TN_NAMES[a]; op = TN_NAMES[b];
+      state = (a === 3 && b === 3) ? '40-40 듀스' : (a === 3 ? '내 쪽 게임 포인트' : (b === 3 ? '상대 쪽 게임 포인트' : '진행 중'));
+    }
+    return {me, op, state};
+  }
+
+  function tnServeHtml(s){
+    const a = s.my, b = s.op;
+    const call = tnCall(a, b);
+    const total = a + b;
+    const even = total % 2 === 0;
+    const whoTxt = s.who === 'us' ? '우리' : '상대';
+    const sideTxt = even ? '오른쪽(듀스)' : '왼쪽(애드)';
+    const screenSide = s.who === 'us'
+      ? (even ? '아래쪽 오른편' : '아래쪽 왼편')
+      : (even ? '위쪽 왼편' : '위쪽 오른편');
+    const targetScreen = s.who === 'us'
+      ? (even ? '맨 위 왼편' : '맨 위 오른편')
+      : (even ? '맨 아래 오른편' : '맨 아래 왼편');
+    const acc = cssv('--accent');
+    return `
+    <div class="layout">
+      <div class="stack">
+        <div class="card score-card">
+          <div class="score-row">
+            <span class="who">내 포인트<small>러브 → 15 → 30 → 40 → 게임</small></span>
+            <div class="stepper">
+              <button type="button" data-act="myMinus" aria-label="내 포인트 1점 줄이기">−</button>
+              <span class="val">${a}</span>
+              <button type="button" data-act="myPlus" aria-label="내 포인트 1점 올리기">+</button>
+            </div>
+          </div>
+          <div class="score-row">
+            <span class="who">상대 포인트<small>40-40 다음은 듀스·애드</small></span>
+            <div class="stepper">
+              <button type="button" data-act="opMinus" aria-label="상대 포인트 1점 줄이기">−</button>
+              <span class="val">${b}</span>
+              <button type="button" data-act="opPlus" aria-label="상대 포인트 1점 올리기">+</button>
+            </div>
+          </div>
+          <div class="call-big">
+            <span class="num">${call.me}</span><span class="num dim">–</span><span class="num dim">${call.op}</span>
+            <span class="lbl"><b>${call.state}</b><br>포인트 합 ${a} + ${b} = ${total} (${even ? '짝수' : '홀수'})</span>
+          </div>
+          <div class="ctrl-row" style="margin-top:10px;gap:8px">
+            <div class="ctrl" style="flex:1 1 130px">
+              <span class="ctrl-label">지금 서브권</span>
+              <div class="seg" role="group" aria-label="지금 서브권">
+                <button type="button" data-act="who" data-val="us" aria-pressed="${s.who === 'us'}">우리</button>
+                <button type="button" data-act="who" data-val="them" aria-pressed="${s.who === 'them'}">상대</button>
+              </div>
+            </div>
+            <div class="ctrl" style="flex:1 1 130px">
+              <span class="ctrl-label">경기 방식</span>
+              <div class="seg" role="group" aria-label="경기 방식">
+                <button type="button" data-act="mode" data-val="singles" aria-pressed="${s.mode === 'singles'}">단식</button>
+                <button type="button" data-act="mode" data-val="doubles" aria-pressed="${s.mode === 'doubles'}">복식</button>
+              </div>
+            </div>
+          </div>
+          <div class="serve-callout">포인트 합 <b>${a} + ${b} = ${total}</b> (${even ? '짝수' : '홀수'}) → <b>${sideTxt}</b> 코트에서 ${whoTxt} 서브 (그림에서는 ${screenSide})<br>목표는 대각선 맞은편 ${targetScreen} 서비스 박스예요.</div>
+          <p class="serve-note">서브하는 동안 서버는 같은 사람이에요. 한 포인트가 끝날 때마다 <b>오른쪽(듀스) ↔ 왼쪽(애드)</b> 코트를 번갈아 서요. 첫 서브가 폴트면 같은 코트에서 세컨드 서브, 두 번 다 폴트면 <b>더블 폴트</b>로 상대가 포인트를 가져갑니다.</p>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn ghost" type="button" data-act="reset" style="padding:9px 14px;font-size:12.5px">0–0으로 되돌리기</button>
+          </div>
+        </div>
+
+        <div class="card rule-card">
+          <h3><span class="k">점수</span> 테니스는 이렇게 셉니다</h3>
+          <ul class="rule-list">
+            <li><i class="b"></i><span>포인트 이름: <b>0 = 러브 → 15 → 30 → 40 → 게임</b></span></li>
+            <li><i class="b"></i><span><b>40-40은 듀스</b>. 듀스 다음 1점은 <b>애드</b>, 2점 차가 나면 게임!</span></li>
+            <li><i class="b"></i><span>서브 자리: 포인트 합 <b>짝수 = 오른쪽(듀스)</b> / <b>홀수 = 왼쪽(애드)</b> 코트</span></li>
+            <li><i class="b"></i><span>세트: 먼저 <b>6게임</b>, 2게임 차 이상. <b>6-6이면 타이브레이크</b></span></li>
+            <li><i class="b"></i><span>서브는 1포인트마다 좌우 교대 · 첫 폴트 뒤엔 <b>세컨드 서브</b></span></li>
+          </ul>
+          <p class="small-note">ITF Rules of Tennis 2026 · Rules 5 · 14 · 17 · 19 · 20</p>
+        </div>
+      </div>
+
+      <div class="card serve-court-card">
+        <div class="serve-box">
+          <svg id="courtFull" role="img" aria-label="테니스 코트 전체 도해. 포인트 합에 따라 서버 위치와 대각선 목표 서비스 박스를 표시합니다."></svg>
+        </div>
+        <div class="serve-legend">
+          <span><i style="background:${accA(.55)};border:1px solid ${acc}"></i>서비스 박스 / 서버 자리</span>
+          <span><i style="background:rgba(255,255,255,.18)"></i>나머지 코트</span>
+          <span><i style="background:#FFC24A"></i>서브 방향</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rules-grid">
+      <div class="card rule-card">
+        <h3><span class="k">서브</span> 합법적인 서브 4가지</h3>
+        <ul class="rule-list">
+          <li><i class="b"></i><span>서브는 <b>대각선 맞은편 서비스 박스</b>에 한 번 바운드로 떨어져야 해요 (라인 위도 인!).</span></li>
+          <li><i class="b"></i><span>포인트마다 <b>오른쪽(듀스) ↔ 왼쪽(애드)</b> 코트를 번갈아 서요.</span></li>
+          <li><i class="b"></i><span>서브 동작 전 양발은 <b>베이스라인 뒤</b>에. 베이스라인을 밟으면 <b>풋폴트</b>!</span></li>
+          <li><i class="b"></i><span>첫 서브 폴트면 <b>세컨드 서브</b>. 두 번 다 폴트면 <b>더블 폴트</b>로 상대가 포인트.</span></li>
+        </ul>
+        <p class="small-note">ITF Rules 16 · 17 · 18 · 19 · 20. 서브가 네트에 닿고 박스에 들어가면 렛(그 서브를 다시).</p>
+      </div>
+
+      <div class="card rule-card">
+        <h3><span class="k">타이브레이크</span> 6-6일 때 요약</h3>
+        <ul class="rule-list">
+          <li><i class="b"></i><span>세트 게임 스코어 <b>6-6</b>일 때 진행. 먼저 <b>7점</b>(2점 차 이상)을 내면 승리.</span></li>
+          <li><i class="b"></i><span>첫 서브는 <b>1점만</b>, 그다음부터 <b>2점씩 번갈아</b> 서브해요.</span></li>
+          <li><i class="b"></i><span>합계 <b>6점</b>이 지날 때마다 코트를 바꿔요.</span></li>
+          <li><i class="b"></i><span>서브는 오른쪽에서 시작해 1점마다 좌우 교대. 타이브레이크도 세트 카운트 1게임.</span></li>
+        </ul>
+        <p class="small-note">ITF Rules 5 (Score in a set) · Appendix IV.</p>
+      </div>
+
+      <div class="card rule-card">
+        <h3><span class="k">주의</span> 헷갈리는 함정</h3>
+        <ul class="rule-list">
+          <li><i class="b amber"></i><span><b>복식 골목(알리)</b>: 랠리에서는 인, <b>서브에서는 언제나 아웃</b>(서비스 박스 밖).</span></li>
+          <li><i class="b amber"></i><span>서비스 박스 폭은 단식·복식 모두 <b>4.115m</b> — 단식 사이드 라인 안쪽만이에요.</span></li>
+          <li><i class="b amber"></i><span>서브가 네트에 닿고 들어가면 <b>렛(다시 서브)</b>, 랠리 중 네트에 닿고 넘어가면 <b>그대로 계속</b>.</span></li>
+        </ul>
+        <p class="small-note">알리 1.37m · 서비스 라인 6.40m · 센터 서비스 라인은 폭 5cm.</p>
+      </div>
+    </div>`;
+  }
+
+  function tnServeAct(s, act, val){
+    switch (act){
+      case 'myPlus': s.my = clamp(s.my + 1, 0, 6); break;
+      case 'myMinus': s.my = clamp(s.my - 1, 0, 6); break;
+      case 'opPlus': s.op = clamp(s.op + 1, 0, 6); break;
+      case 'opMinus': s.op = clamp(s.op - 1, 0, 6); break;
+      case 'who': s.who = val; break;
+      case 'mode': s.mode = val; break;
+      case 'reset': s.my = 0; s.op = 0; s.who = 'us'; break;
+    }
+  }
+
+  function tnDrawFull(s){
+    const svg = $('#courtFull');
+    if (!svg) return;
+    const U = TN.U, W = TN.W * U, L = TN.HALF * 2 * U, N = TN.HALF * U;
+    const ax = TN.ALLEY * U, cx = TN.CX * U, sy = TN.SVCY * U;
+    svg.setAttribute('viewBox', '-80 -150 765 1680');
+    svg.innerHTML = '';
+    const defs = el('defs');
+    defs.innerHTML =
+      '<linearGradient id="floorG2" x1="0" y1="0" x2="0.4" y2="1">' +
+        '<stop offset="0" stop-color="' + cssv('--court-hi') + '"/><stop offset="0.5" stop-color="' + cssv('--court-mid') + '"/><stop offset="1" stop-color="' + cssv('--court-lo') + '"/>' +
+      '</linearGradient>' +
+      '<marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">' +
+        '<path d="M0 0 L10 5 L0 10 z" fill="#FFC24A"/></marker>';
+    svg.appendChild(defs);
+    svg.appendChild(el('rect', {x:0, y:0, width:W, height:L, rx:5, fill:'url(#floorG2)'}));
+
+    const g = el('g', {stroke:'#E8F6EF', 'stroke-width':3.2, 'stroke-linecap':'square'});
+    const line = (x1, y1, x2, y2) => g.appendChild(el('line', {x1, y1, x2, y2}));
+    line(0, 0, W, 0); line(0, L, W, L);
+    line(0, 0, 0, L); line(W, 0, W, L);
+    line(ax, 0, ax, L); line(W - ax, 0, W - ax, L);
+    line(ax, sy, W - ax, sy); line(ax, L - sy, W - ax, L - sy);
+    line(cx, sy, cx, N); line(cx, N, cx, L - sy);
+    line(cx, 0, cx, 0.14 * U); line(cx, L, cx, L - 0.14 * U);
+    svg.appendChild(g);
+
+    const netG = el('g');
+    const nx0 = -0.914 * U, nx1 = W + 0.914 * U;
+    netG.appendChild(el('rect', {x:nx0, y:N - 7, width:nx1 - nx0, height:14, fill:'rgba(232,246,239,.32)'}));
+    for (let x = nx0; x <= nx1; x += 16) netG.appendChild(el('line', {x1:x, y1:N - 7, x2:x, y2:N + 7, stroke:'rgba(4,21,15,.32)', 'stroke-width':2}));
+    netG.appendChild(el('rect', {x:nx0, y:N - 7, width:nx1 - nx0, height:14, fill:'none', stroke:'rgba(232,246,239,.8)', 'stroke-width':2}));
+    svg.appendChild(netG);
+
+    const lab = el('g');
+    lab.appendChild(el('text', {x:W/2, y:-104, 'text-anchor':'middle', 'font-size':27, fill:'rgba(255,255,255,.72)'}, '상대 코트'));
+    lab.appendChild(el('text', {x:W/2, y:L + 96, 'text-anchor':'middle', 'font-size':27, fill:'rgba(255,255,255,.75)'}, '내 코트'));
+    lab.appendChild(el('text', {x:W + 14, y:N + 7, 'text-anchor':'start', 'font-size':22, fill:cssv('--accent')}, '네트'));
+    lab.appendChild(el('text', {x:cx/2, y:L + 146, 'text-anchor':'middle', 'font-size':21, fill:'rgba(255,255,255,.55)'}, '왼쪽'));
+    lab.appendChild(el('text', {x:cx + cx/2, y:L + 146, 'text-anchor':'middle', 'font-size':21, fill:'rgba(255,255,255,.55)'}, '오른쪽'));
+    svg.appendChild(lab);
+
+    /* ── 강조 레이어 ── */
+    const zones = el('g', {id:'zonesFull'});
+    svg.appendChild(zones);
+    const total = s.my + s.op;
+    const even = total % 2 === 0;
+    const boxW = cx - ax, boxH = N - sy;
+    let serverHalfX, serverY, tbox;
+    if (s.who === 'us'){
+      serverHalfX = even ? cx : 0;
+      tbox = {x: even ? ax : cx, y: sy, w: boxW, h: boxH};
+      serverY = L + 0.70 * U;
+    } else {
+      serverHalfX = even ? 0 : cx;
+      tbox = {x: even ? cx : ax, y: N, w: boxW, h: boxH};
+      serverY = -0.70 * U;
+    }
+    const shY0 = s.who === 'us' ? L : -1.25 * U;
+    const shH = 1.25 * U;
+    zones.appendChild(el('rect', {x:serverHalfX, y:shY0, width:cx, height:shH, fill:accA(.22), stroke:accA(.7), 'stroke-width':3, 'stroke-dasharray':'10 7'}));
+    zones.appendChild(el('rect', {x:tbox.x, y:tbox.y, width:tbox.w, height:tbox.h, fill:accA(.30), stroke:cssv('--accent'), 'stroke-width':4}));
+
+    const sdot = {x: serverHalfX + cx/2, y: serverY};
+    const tc = {x: tbox.x + boxW/2, y: tbox.y + boxH/2};
+    zones.appendChild(el('text', {x:sdot.x, y:sdot.y - 26, 'text-anchor':'middle', 'font-size':24, fill:'#EAFFD9', 'font-weight':800}, '서버'));
+    zones.appendChild(el('text', {x:tc.x, y:tc.y - 24, 'text-anchor':'middle', 'font-size':24, fill:'#EAFFD9', 'font-weight':800}, '리시버'));
+    zones.appendChild(el('circle', {cx:sdot.x, cy:sdot.y, r:11, fill:'#FFC24A', stroke:'#08251C', 'stroke-width':3}));
+    zones.appendChild(el('circle', {cx:tc.x, cy:tc.y, r:11, fill:cssv('--accent'), stroke:'#08251C', 'stroke-width':3}));
+
+    const dx = tc.x - sdot.x, dy = tc.y - sdot.y;
+    const len = Math.hypot(dx, dy) || 1;
+    const trim = 24;
+    const ax2 = sdot.x + dx / len * trim, ay2 = sdot.y + dy / len * trim;
+    const bx2 = tc.x - dx / len * (trim + 6), by2 = tc.y - dy / len * (trim + 6);
+    const mx = (ax2 + bx2) / 2, my = (ay2 + by2) / 2;
+    zones.appendChild(el('path', {
+      d:'M' + ax2 + ' ' + ay2 + ' Q' + (mx + 28) + ' ' + my + ' ' + bx2 + ' ' + by2,
+      fill:'none', stroke:'#FFC24A', 'stroke-width':4, 'stroke-linecap':'round',
+      'marker-end':'url(#arrowHead)', 'stroke-dasharray':'14 9', opacity:.95
+    }));
+  }
+
+  SPORTS.tennis = {
+    name:'테니스', emoji:'🎾',
+    ruleSource:'ITF Rules of Tennis 2026 (1조 코트 규격 · 12조 라인 위 · 16~20조 서브 · 22조 서브 렛 · Appendix IV 타이브레이크)',
+    court:{
+      U: TN.U,
+      clickBounds:{x0:-0.45, x1:TN.W + 0.45, y0:-0.45, y1:TN.HALF + 0.45},
+      title:'테니스 코트를 눌러 판정 받기',
+      tag:'상대 코트 쪽 · 탭/클릭',
+      sub:'아래는 <b>네트 건너편 상대 코트</b>예요. 단식/복식, 랠리/서브를 바꾸면 초록 <b>인 구역</b>이 바로 바뀝니다. 서브일 땐 오른쪽(듀스)/왼쪽(애드) 코트를 골라 보세요.',
+      foot:'23.77m × 10.97m · 단식 폭 8.23m · 서비스 라인 6.40m (실제 비율)',
+      ball:'tennisball',
+      lineTxt:'라인 위 = 인',
+      idle:{headline:'코트 안 아무 곳이나 눌러 보세요', why:'공이 떨어진 자리를 누르면 그 자리의 판정과 이유가 바로 나옵니다.'},
+      state:{mode:'singles', sit:'rally', side:'right', pt:null},
+      controls:[
+        {key:'mode', label:'경기 방식', opts:[{v:'singles', t:'단식'}, {v:'doubles', t:'복식'}]},
+        {key:'sit', label:'상황', opts:[{v:'rally', t:'랠리 중'}, {v:'serve', t:'서브할 때'}]},
+        {key:'side', label:'내 서브 코트', opts:[{v:'right', t:'오른쪽(듀스)'}, {v:'left', t:'왼쪽(애드)'}], show: st => st.sit === 'serve'}
+      ],
+      presets:[
+        {xm: TN.W - 0.68, ym: 3.4, t:'복식 골목(알리)', s:'단식 아웃 · 복식 인'},
+        {xm: 3.4, ym: TN.SVCY, t:'서비스 라인', s:'라인 위 = 인'},
+        {xm: TN.CX, ym: 0, t:'베이스라인', s:'라인 위 = 인'},
+        {xm: TN.ALLEY, ym: 4.2, t:'단식 사이드 라인', s:'선에 딱 닿게'},
+        {xm: TN.CX, ym: 8.6, t:'센터 서비스 라인', s:'서브 박스 경계'}
+      ],
+      legend:[
+        {cls:'sw in', t:'지금 인(유효)인 구역'},
+        {cls:'sw out', t:'떨어지면 아웃인 구역'},
+        {cls:'sw', style:'background:#F6FCF9', t:'코트 라인 (선에 닿으면 인)'}
+      ],
+      refTitle:'네 가지 조합 비교',
+      refHead:['상황', '옆 경계', '뒤 경계'],
+      refRows:[
+        {key:'singles-rally', cells:['단식 랠리', '안쪽 선 8.23m', '베이스라인']},
+        {key:'singles-serve', cells:['단식 서브', '서비스 박스 4.115m', '서비스 라인']},
+        {key:'doubles-rally', cells:['복식 랠리', '바깥 선 10.97m (골목 인)', '베이스라인']},
+        {key:'doubles-serve', cells:['복식 서브', '서비스 박스 (골목 아웃)', '서비스 라인']}
+      ],
+      refKey: st => st.mode + '-' + st.sit,
+      sideNote:'서브 박스는 단식·복식 모두 같은 좁은 폭(4.115m)이에요. 골목(알리)은 <b>랠리에서만</b> 인이고, 서브에서는 언제나 아웃!',
+      build: tnBuild,
+      zones: tnZones,
+      judge: tnJudge,
+      criteria: tnCriteria,
+      labelOf(st){
+        const m = st.mode === 'singles' ? '단식' : '복식';
+        const s = st.sit === 'rally' ? '랠리' : ('서브 · ' + (st.side === 'right' ? '오른쪽(듀스)에서' : '왼쪽(애드)에서'));
+        return m + ' · ' + s;
+      },
+      posTxt(st, xm, ym){
+        return '네트에서 ' + n1(TN.HALF - ym) + 'm · 왼쪽 라인에서 ' + n1(xm) + 'm';
+      }
+    },
+    serve:{
+      title:'포인트 합으로 서브 자리가 정해집니다',
+      tag:'짝수 = 오른쪽(듀스) / 홀수 = 왼쪽(애드)',
+      sub:'내 포인트와 상대 포인트를 올려 보세요. 두 점수의 합이 짝수면 오른쪽(듀스) 코트, 홀수면 왼쪽(애드) 코트에서 <b>대각선 맞은편 서비스 박스</b>로 서브해요.',
+      state:{my:0, op:0, who:'us', mode:'singles'},
+      html(){ return tnServeHtml(this.state); },
+      draw(){ tnDrawFull(this.state); },
+      act(act, val){ tnServeAct(this.state, act, val); }
+    },
+    quiz:{
+      title:'테니스에서 제일 많이 싸우는 5문제',
+      sub:'입문자끼리 가장 자주 부딪히는 상황만 모았어요. 틀려도 괜찮습니다. 해설에 근거 조항까지 붙여 두었어요.',
+      state:{i:0, score:0, answered:false},
+      items:[
+        {
+          q:'공이 라인 위에 살짝 닿아 떨어졌어요. 인일까요, 아웃일까요?',
+          sub:'가장 자주 싸우는 1번 상황',
+          opts:[
+            {t:'인 — 라인은 그 라인이 경계 짓는 코트에 포함', ok:true},
+            {t:'아웃 — 공 전체가 라인 안쪽에 들어가야 인', ok:false},
+            {t:'심판이 봐서 애매하면 다시 함(렛)', ok:false}
+          ],
+          why:'공이 라인에 닿으면 그 라인이 경계 짓는 코트에 닿은 것으로 봅니다. "라인 위는 인"이 원칙이에요. 베이스라인·사이드 라인·서비스 라인 모두 같습니다.',
+          law:'ITF Rules 12'
+        },
+        {
+          q:'서브한 공이 네트 윗줄에 걸렸다가 넘어가 상대 서비스 박스에 떨어졌어요.',
+          sub:'네트에 닿았으니 폴트일까요?',
+          opts:[
+            {t:'폴트 — 네트에 닿았으니 실점', ok:false},
+            {t:'렛 — 이 서브는 무효, 같은 서브를 다시', ok:true},
+            {t:'그대로 계속 — 공이 살아 있음', ok:false}
+          ],
+          why:'서브가 네트·스트랩·밴드에 닿았지만 그 밖에는 정확했다면 렛이에요. 그 서브는 무효이고 다시 서브합니다. 단, 렛은 앞서 나온 폴트를 지우지 않아요 — 첫 서브가 폴트였고 세컨드 서브가 렛이면 세컨드 서브를 다시 합니다.',
+          law:'ITF Rules 22'
+        },
+        {
+          q:'첫 서브를 폴트했는데 세컨드 서브도 폴트했어요. 어떻게 되나요?',
+          sub:'서브는 두 번의 기회',
+          opts:[
+            {t:'더블 폴트 — 상대가 그 포인트를 가져감', ok:true},
+            {t:'세 번째 서브를 한 번 더 넣는다', ok:false},
+            {t:'상대가 다시 서브한다', ok:false}
+          ],
+          why:'서브는 두 번의 기회가 있고, 둘 다 실패하면 더블 폴트로 상대가 포인트를 얻습니다. 첫 폴트 뒤에는 반대쪽 코트로 옮기지 않고 같은 코트 쪽에서 세컨드 서브를 해요.',
+          law:'ITF Rules 19 · 20'
+        },
+        {
+          q:'서브를 넣기 직전, 서버의 발이 베이스라인을 살짝 밟았어요.',
+          sub:'공은 서비스 박스에 잘 들어갔는데…',
+          opts:[
+            {t:'풋폴트 — 서브 폴트다', ok:true},
+            {t:'괜찮음 — 공만 서비스 박스에 들어가면 됨', ok:false},
+            {t:'렛 — 다시 서브', ok:false}
+          ],
+          why:'서브 동작을 시작하기 전 양발은 베이스라인 뒤에 있어야 하고, 서브 동작 중 베이스라인이나 코트를 밟으면 풋폴트입니다. 풋폴트도 서브 폴트로 처리돼요.',
+          law:'ITF Rules 16 · 18'
+        },
+        {
+          q:'친 공이 상대 코트에 한 번 바운드됐는데, 상대가 치기 전에 두 번째도 바운드됐어요.',
+          sub:'공이 두 번 튀었을 때',
+          opts:[
+            {t:'친 쪽이 포인트 획득', ok:true},
+            {t:'친 쪽 실점', ok:false},
+            {t:'렛 — 다시 한다', ok:false}
+          ],
+          why:'상대는 공이 두 번째 바운드되기 전에 되돌려야 합니다. 공이 자기 코트에서 두 번 바운드되면 그 포인트는 공을 친 쪽이 가져가요.',
+          law:'ITF Rules 24'
+        }
+      ]
+    }
+  };
+
+  /* ══════════════════════════════════════════════════════════════
+     🏸 배드민턴 (1탄 그대로 · BWF 2025년판 + 2027-01-04 15점제 토글)
+     ══════════════════════════════════════════════════════════════ */
+  const BD = { W:6.10, L:13.40, NET:6.70, SIDE:0.46, SHORT:1.98, LONGIN:0.76, LW:40, U:100, TOL:0.06 };
+  const BD_SHORT_Y = BD.NET - BD.SHORT;   // 4.72
+  const BD_LONG_Y = BD.LONGIN;            // 0.76
+
+  function bdLineHit(xm, ym){
+    const D = BD, TOL = D.TOL;
+    const near = (v, t) => Math.abs(v - t) <= TOL;
+    if (near(ym, 0)) return '백 바운더리 라인';
+    if (near(ym, BD_SHORT_Y)) return '숏 서비스 라인';
+    if (near(ym, BD_LONG_Y)) return '복식 롱 서비스 라인';
+    if (near(xm, D.W / 2)) return '센터 라인';
+    if (near(xm, D.SIDE) || near(xm, D.W - D.SIDE)) return '단식 사이드 라인';
+    if (near(xm, 0) || near(xm, D.W)) return '복식 사이드 라인';
+    return null;
+  }
+
+  function bdJudge(st, xm, ym){
+    const D = BD, TOL = D.TOL;
+    const S = st.mode === 'singles';
+    const side = st.side;
+    const sideEdge = S ? [D.SIDE, D.W - D.SIDE] : [0, D.W];
+    const near = (v, t) => Math.abs(v - t) <= TOL;
+    const out = (headline, why, law, tag) => ({ok:false, headline, why, law, tag, line:false});
+    const inn = (headline, why, law, tag, onLine) => ({ok:true, headline, why, law, tag, line:!!onLine});
+
+    /* ── 서브 ─────────────────────────────────────────────── */
+    if (st.sit === 'serve'){
+      if (ym < -TOL)
+        return out('맨 뒷줄(백 바운더리 라인)을 넘어갔어요.',
+          '코트 밖으로 나갔으니 인이 될 수 없어요. 서브는 상대 코트 안에 떨어져야 합니다.',
+          'BWF Laws 13.3.1', '코트 밖');
+      if (ym > D.NET + TOL)
+        return out('네트를 넘지 못했어요.',
+          '서브는 위로 올라가 네트를 넘어 반대편 서비스 코트에 떨어져야 해요.',
+          'BWF Laws 9.1 · 13.3.2', '네트 못 넘음');
+      if (xm < -TOL || xm > D.W + TOL)
+        return out('코트 맨 바깥선을 넘었어요.',
+          '복식 기준 가장 바깥 사이드 라인(폭 6.10m)보다 밖이면 코트 밖이에요.',
+          'BWF Laws 13.3.1 · 도해 A', '코트 밖');
+      if (S && (xm < sideEdge[0] - TOL || xm > sideEdge[1] + TOL))
+        return out('단식에서는 사이드 갤러리가 아웃이에요.',
+          '단식 서브는 안쪽 사이드 라인(폭 5.18m)까지만 인이에요. 양옆 좁은 띠는 복식에서만 인!',
+          'BWF Laws 13.3.1 · 도해 A', '사이드 갤러리');
+      if (ym > BD_SHORT_Y + TOL)
+        return out('숏 서비스 라인보다 네트 쪽에 떨어졌어요.',
+          '네트를 넘었어도 숏 서비스 라인(네트에서 1.98m)을 못 넘으면 아웃이에요. 단식·복식 공통!',
+          'BWF Laws 9.1 · 13.3.1', '너무 짧음');
+      const targetLeft = side === 'right';       // 내 오른쪽에서 서브 → 상대의 오른쪽 = 화면 왼쪽
+      const wrongHalf = targetLeft ? (xm > D.W / 2 + TOL) : (xm < D.W / 2 - TOL);
+      if (wrongHalf)
+        return out('대각선 반대편 칸이 아니에요.',
+          '서브는 센터 라인을 사이에 두고 대각선 맞은편 서비스 코트로 보내야 해요. 같은 쪽 칸에 떨어지면 아웃!',
+          'BWF Laws 9.1 · 11.1.4', '대각선 아님');
+      if (!S && ym < BD_LONG_Y - TOL){
+        if (near(ym, 0))
+          return out('맨 뒷줄 “위”지만 복식 서브는 아웃이에요.',
+            '선에 닿으면 보통 인이지만, 복식 서브의 뒤 경계는 맨 뒷줄이 아니라 그보다 76cm 앞의 복식 롱 서비스 라인이에요.',
+            'BWF Laws 9.1 · 11.1.6 · 도해 A', '롱 서비스 라인 밖');
+        return out('복식 롱 서비스 라인을 넘었어요.',
+          '복식 서브는 맨 뒷줄이 아니라 그보다 76cm 앞선 복식 롱 서비스 라인까지가 인이에요. 이 띠는 서브에서만 아웃!',
+          'BWF Laws 9.1 · 11.1.6', '롱 서비스 라인 밖');
+      }
+      const line = bdLineHit(xm, ym);
+      if (line)
+        return inn('라인 위에 떨어졌어요 → 인!',
+          '선은 그 선이 정하는 구역에 포함돼요. 셔틀콕 밑동이 ' + line + '에 닿았으니 인이에요.',
+          'BWF Laws 1.3', line + ' 위', true);
+      const deep = !S && ym < BD_LONG_Y + 0.12;
+      return inn(S
+          ? (ym < BD_LONG_Y ? '인! 단식 서브는 맨 뒷줄까지 다 인이에요.' : '인! 길고 좁은 단식 서비스 코트 안이에요.')
+          : (deep ? '인! 복식 서브의 뒤 한계선 바로 앞, 아슬아슬 인!' : '인! 복식 서브 칸에 정확히 들어갔어요.'),
+        S
+          ? '단식 서브 칸은 폭이 좁고(5.18m) 뒤로 길어요(맨 뒷줄까지). 복식 롱 서비스 라인은 쓰지 않아요.'
+          : '복식 서브 칸은 폭이 넓고(6.10m) 뒤로 짧아요(롱 서비스 라인까지). 대각선 조건도 잊지 마세요.',
+        S ? 'BWF Laws 10.1 · 도해 A' : 'BWF Laws 11.1 · 도해 A',
+        S ? '단식 서브 칸' : '복식 서브 칸', false);
+    }
+
+    /* ── 랠리 ─────────────────────────────────────────────── */
+    if (ym < -TOL)
+      return out('맨 뒷줄을 넘어갔어요.',
+        '랠리 중에도 코트 맨 뒤 경계선(백 바운더리 라인)을 넘으면 아웃이에요. 단식·복식 공통!',
+        'BWF Laws 13.3.1', '롱 아웃');
+    if (ym > D.NET + TOL)
+      return out('네트를 넘지 못했어요.',
+        '상대 코트로 넘어가지 못하고 네트에 걸리거나 이쪽으로 떨어지면 실점이에요.',
+        'BWF Laws 13.3.2 · 15.1', '네트 못 넘음');
+    if (xm < -TOL || xm > D.W + TOL)
+      return out('코트 맨 바깥선을 넘었어요.',
+        '복식 사이드 라인(폭 6.10m)보다 밖이면 단식·복식 모두 아웃이에요.',
+        'BWF Laws 13.3.1', '코트 밖');
+    if (S && (xm < sideEdge[0] - TOL || xm > sideEdge[1] + TOL))
+      return out('단식에서는 사이드 갤러리가 아웃이에요.',
+        '단식 랠리는 안쪽 사이드 라인(5.18m) 안쪽만 인이에요. 같은 자리도 복식 랠리에서는 인이에요!',
+        'BWF Laws 13.3.1 · 도해 A', '사이드 갤러리');
+
+    const line = bdLineHit(xm, ym);
+    if (line)
+      return inn('라인 위에 떨어졌어요 → 인!',
+        '선은 그 선이 정하는 구역에 포함돼요. ' + line + '에 닿았으니 인이에요.',
+        'BWF Laws 1.3', line + ' 위', true);
+
+    if (S)
+      return inn('인! 단식 랠리 구역 안이에요.',
+        ym > BD_SHORT_Y ? '네트 바로 앞 구역도 랠리에서는 인이에요. 숏 서비스 라인은 서브할 때만 쓰는 선이에요.'
+                     : '옆은 안쪽 사이드 라인, 뒤는 맨 뒷줄까지 — 단식은 길고 좁은 사각형이에요.',
+        'BWF Laws 13.3.1 · 도해 A', '단식 랠리 구역', false);
+
+    const inAlley = xm < D.SIDE || xm > D.W - D.SIDE;
+    const inBackStrip = ym < BD_LONG_Y;
+    return inn('인! 복식 랠리는 코트 전체가 인이에요.',
+      inBackStrip && !inAlley ? '서브가 아니라 랠리이니 맨 뒷줄까지 다 인이에요. 복식 롱 서비스 라인은 서브할 때만 쓰는 선!'
+        : inAlley ? '복식에서는 양옆 맨 바깥선(사이드 갤러리)까지 다 인이에요!'
+        : '바깥 사이드 라인과 맨 뒷줄까지, 코트 13.40m × 6.10m 전체가 인이에요.',
+      'BWF Laws 13.3.1 · 도해 A', '복식 랠리 구역', false);
+  }
+
+  function bdBuild(svg){
+    const D = BD, U = D.U;
+    const W = D.W * U, H = D.NET * U;
+    svg.setAttribute('viewBox', '-70 -78 852 838');
+    svg.innerHTML = '';
+    const defs = el('defs');
+    defs.innerHTML =
+      '<linearGradient id="floorG" x1="0" y1="0" x2="0.35" y2="1">' +
+        '<stop offset="0" stop-color="' + cssv('--court-hi') + '"/><stop offset="0.55" stop-color="' + cssv('--court-mid') + '"/><stop offset="1" stop-color="' + cssv('--court-lo') + '"/>' +
+      '</linearGradient>' +
+      '<pattern id="outHatch" width="26" height="26" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">' +
+        '<rect width="26" height="26" fill="rgba(5,20,15,.40)"/>' +
+        '<line x1="0" y1="0" x2="0" y2="26" stroke="rgba(255,140,120,.62)" stroke-width="3.4"/>' +
+      '</pattern>' +
+      '<filter id="glow" x="-40%" y="-40%" width="180%" height="180%">' +
+        '<feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>' +
+      '</filter>';
+    svg.appendChild(defs);
+    svg.appendChild(el('rect', {x:0, y:0, width:W, height:H, rx:4, fill:'url(#floorG)'}));
+    svg.appendChild(el('g', {id:'zones'}));
+
+    const g = el('g', {stroke:'#E8F6EF', 'stroke-width':4, 'stroke-linecap':'square'});
+    const line = (x1, y1, x2, y2) => g.appendChild(el('line', {x1, y1, x2, y2}));
+    line(0, 0, W, 0);
+    line(0, BD_LONG_Y * U, W, BD_LONG_Y * U);
+    line(0, BD_SHORT_Y * U, W, BD_SHORT_Y * U);
+    line(0, 0, 0, H);
+    line(W, 0, W, H);
+    line(D.SIDE * U, 0, D.SIDE * U, H);
+    line(W - D.SIDE * U, 0, W - D.SIDE * U, H);
+    line(W / 2, 0, W / 2, BD_SHORT_Y * U);
+    svg.appendChild(g);
+
+    const netG = el('g');
+    netG.appendChild(el('rect', {x:0, y:H, width:W, height:15, fill:'rgba(232,246,239,.30)'}));
+    for (let x = 0; x <= W; x += 17) netG.appendChild(el('line', {x1:x, y1:H, x2:x, y2:H + 15, stroke:'rgba(4,21,15,.30)', 'stroke-width':2}));
+    netG.appendChild(el('rect', {x:0, y:H, width:W, height:15, fill:'none', stroke:'rgba(232,246,239,.75)', 'stroke-width':2}));
+    netG.appendChild(el('circle', {cx:-3, cy:H + 7, r:6, fill:'#E8F6EF'}));
+    netG.appendChild(el('circle', {cx:W + 3, cy:H + 7, r:6, fill:'#E8F6EF'}));
+    svg.appendChild(netG);
+
+    const lab = el('g');
+    lab.appendChild(el('text', {x:W/2, y:-32, 'text-anchor':'middle', 'font-size':25}, '백 바운더리 라인'));
+    lab.appendChild(el('text', {x:W/2, y:H + 62, 'text-anchor':'middle', 'font-size':23, 'class':'netLabel'}, '네트 (이 선을 넘어야 인)'));
+    lab.appendChild(el('text', {x:W + 14, y:BD_LONG_Y * U + 7, 'text-anchor':'start', 'font-size':19}, '롱 서비스 라인'));
+    lab.appendChild(el('text', {x:W + 14, y:BD_SHORT_Y * U + 7, 'text-anchor':'start', 'font-size':19}, '숏 서비스 라인'));
+    lab.appendChild(el('text', {x:-26, y:H/2, 'text-anchor':'middle', 'font-size':21, transform:'rotate(-90 -26 ' + (H/2) + ')'}, '사이드 갤러리'));
+    svg.appendChild(lab);
+
+    svg.appendChild(el('g', {id:'marks'}));
+  }
+
+  function bdZones(svg, st){
+    const zones = $('#zones', svg);
+    if (!zones) return;
+    zones.innerHTML = '';
+    const D = BD, U = D.U;
+    const W = D.W * U, H = D.NET * U, halfW = W / 2;
+    const S = st.mode === 'singles', sit = st.sit, side = st.side;
+    const acc = cssv('--accent');
+    const shortY = BD_SHORT_Y * U, longY = BD_LONG_Y * U;
+    let r;
+    if (sit === 'serve'){
+      const x0 = side === 'right' ? (S ? D.SIDE * U : 0) : halfW;
+      const w = S ? halfW - D.SIDE * U : halfW;
+      const y0 = S ? 0 : longY;
+      r = {x:x0, y:y0, w:w, h:shortY - y0};
+      const wrongX = side === 'right' ? halfW : (S ? D.SIDE * U : 0);
+      const wrongW = S ? halfW - D.SIDE * U : halfW;
+      zones.appendChild(el('rect', {x:wrongX, y:y0, width:wrongW, height:r.h, fill:'url(#outHatch)'}));
+      zones.appendChild(el('text', {x:wrongX + wrongW/2, y:y0 + r.h/2 + 7, 'text-anchor':'middle', 'font-size':20, 'class':'hatchText'}, '대각선 아님'));
+      zones.appendChild(el('rect', {x:0, y:shortY, width:W, height:H - shortY, fill:'url(#outHatch)'}));
+      zones.appendChild(el('text', {x:W*0.28, y:(shortY + H)/2 + 7, 'text-anchor':'middle', 'font-size':20, 'class':'hatchText'}, '너무 짧아요'));
+      if (!S){
+        zones.appendChild(el('rect', {x:0, y:0, width:W, height:longY, fill:'url(#outHatch)'}));
+        zones.appendChild(el('text', {x:W - 16, y:longY/2 + 7, 'text-anchor':'end', 'font-size':19, 'class':'hatchText'}, '복식 서브는 여기 아웃'));
+      }
+      if (S){
+        zones.appendChild(el('rect', {x:0, y:0, width:D.SIDE*U, height:H, fill:'url(#outHatch)'}));
+        zones.appendChild(el('rect', {x:W - D.SIDE*U, y:0, width:D.SIDE*U, height:H, fill:'url(#outHatch)'}));
+      }
+    } else {
+      if (S){
+        zones.appendChild(el('rect', {x:0, y:0, width:D.SIDE*U, height:H, fill:'url(#outHatch)'}));
+        zones.appendChild(el('rect', {x:W - D.SIDE*U, y:0, width:D.SIDE*U, height:H, fill:'url(#outHatch)'}));
+      }
+      r = {x: S ? D.SIDE*U : 0, y:0, w: S ? W - 2*D.SIDE*U : W, h:H};
+    }
+    zones.appendChild(el('rect', {x:r.x, y:r.y, width:r.w, height:r.h, fill:accA(.30), stroke:accA(.30), 'stroke-width':12}));
+    zones.appendChild(el('rect', {x:r.x, y:r.y, width:r.w, height:r.h, fill:accA(.26), stroke:acc, 'stroke-width':4, 'stroke-dasharray': sit === 'serve' ? '14 9' : '0'}));
+  }
+
+  const BD_CRITERIA = {
+    'singles-rally': '<b>옆</b> 안쪽 사이드 라인(폭 5.18m) <i class="dot"></i> <b>뒤</b> 맨 뒷줄(13.40m)',
+    'singles-serve': '<b>옆</b> 안쪽 사이드 라인 <i class="dot"></i> <b>뒤</b> 맨 뒷줄 <i class="dot"></i> <b>앞</b> 숏 서비스 라인 <i class="dot"></i> <b>대각선</b> 칸',
+    'doubles-rally': '<b>옆</b> 바깥 사이드 라인(폭 6.10m) <i class="dot"></i> <b>뒤</b> 맨 뒷줄',
+    'doubles-serve': '<b>옆</b> 바깥 사이드 라인 <i class="dot"></i> <b>뒤</b> 복식 롱 서비스 라인(맨 뒤에서 0.76m) <i class="dot"></i> <b>앞</b> 숏 서비스 라인'
+  };
+
+  /* ── 배드민턴 서브·점수 탭 ─────────────────────────────── */
+  function bdCallout(s){
+    const servingScore = s.who === 'us' ? s.my : s.op;
+    const even = servingScore % 2 === 0;
+    const sideTxt = even ? '오른쪽' : '왼쪽';
+    const whoTxt = s.who === 'us' ? '우리' : '상대';
+    const screenSide = s.who === 'us'
+      ? (even ? '아래쪽 오른편' : '아래쪽 왼편')
+      : (even ? '위쪽 왼편' : '위쪽 오른편');
+    const targetScreen = s.who === 'us'
+      ? (even ? '맨 위 왼편' : '맨 위 오른편')
+      : (even ? '맨 아래 오른편' : '맨 아래 왼편');
+    return whoTxt + ' 점수 <b>' + servingScore + '</b>점 = ' + (even ? '짝수' : '홀수') + ' → ' +
+      whoTxt + ' 팀 <b>' + sideTxt + '</b> 서비스 코트에서 서브 (그림에서는 ' + screenSide + ')<br>' +
+      '목표는 대각선 맞은편 ' + targetScreen + ' 칸이에요.';
+  }
+  function bdNote(s){
+    return s.who === 'us'
+      ? '서브한 우리가 랠리를 이기면 1점이 되고, <b>같은 사람이 반대편 칸으로 옮겨</b> 다시 서브해요. 복식은 파트너도 함께 자리를 바꿉니다. 반대로 우리가 리시브 중에 이기면 자리는 그대로, 서브권만 가져와요.'
+      : '상대가 서브권을 유지하면 상대 서버가 반대편 칸으로 옮겨요. 우리 팀은 상대 서브를 이겨서 서브권을 가져와도 <b>자리를 바꾸지 않아요</b>. 새 서버는 그 점수 칸에 서 있던 사람이에요.';
+  }
+  function bdScoreRules(s){
+    const is21 = s.sys === '21';
+    const rows = is21 ? [
+      ['게임 승리', '먼저 <b>21점</b>을 낸 쪽'],
+      ['듀스', '<b>20-20</b>이면 2점 차가 날 때까지 (22-20, 23-21 …)'],
+      ['상한', '<b>29-29</b>면 30번째 점을 낸 쪽이 승리'],
+      ['경기', '<b>3게임 2선승</b> · 게임을 이긴 쪽이 다음 게임 서브'],
+      ['인터벌', '게임 중 <b>11점</b>에서 60초 · 게임 사이 120초'],
+      ['코트 교대', '1게임 후 · 3게임 <b>11점</b>에서']
+    ] : [
+      ['게임 승리', '먼저 <b>15점</b>을 낸 쪽'],
+      ['듀스', '<b>14-14</b>면 2점 차가 날 때까지'],
+      ['상한', '<b>20-20</b>이면 21번째 점을 낸 쪽이 승리'],
+      ['경기', '<b>3게임 2선승</b> · 게임을 이긴 쪽이 다음 게임 서브'],
+      ['인터벌', '게임 중 <b>8점</b>에서 60초 · 게임 사이 120초'],
+      ['코트 교대', '1게임 후 · 3게임 <b>8점</b>에서']
+    ];
+    const note = is21
+      ? '지금(2026-12-26) 적용 중인 규칙이에요. BWF Laws 7 · 8 · 16 (2025년 4월 26일 시행판).'
+      : '2027년 1월 4일부터 적용되는 새 기본값이에요. 21점제도 사전 합의로 계속 쓸 수 있습니다. BWF Laws 7 · 8 · 16 (V6.0).';
+    return {html: rows.map(r => '<li><i class="b"></i><span>' + r[0] + ' — ' + r[1] + '</span></li>').join(''), note};
+  }
+
+  function bdServeHtml(s){
+    const is21 = s.sys === '21';
+    const rs = bdScoreRules(s);
+    const acc = cssv('--accent');
+    return `
+    <div class="layout">
+      <div class="stack">
+        <div class="card score-card">
+          <div class="score-row">
+            <span class="who">내 점수<small>우리 서브일 땐 이 숫자가 기준</small></span>
+            <div class="stepper">
+              <button type="button" data-act="myMinus" aria-label="내 점수 1점 줄이기">−</button>
+              <span class="val">${s.my}</span>
+              <button type="button" data-act="myPlus" aria-label="내 점수 1점 올리기">+</button>
+            </div>
+          </div>
+          <div class="score-row">
+            <span class="who">상대 점수<small>상대 서브일 땐 이 숫자가 기준</small></span>
+            <div class="stepper">
+              <button type="button" data-act="opMinus" aria-label="상대 점수 1점 줄이기">−</button>
+              <span class="val">${s.op}</span>
+              <button type="button" data-act="opPlus" aria-label="상대 점수 1점 올리기">+</button>
+            </div>
+          </div>
+          <div class="ctrl-row" style="margin-top:14px;gap:8px">
+            <div class="ctrl" style="flex:1 1 130px">
+              <span class="ctrl-label">지금 서브권</span>
+              <div class="seg" role="group" aria-label="지금 서브권">
+                <button type="button" data-act="who" data-val="us" aria-pressed="${s.who === 'us'}">우리</button>
+                <button type="button" data-act="who" data-val="them" aria-pressed="${s.who === 'them'}">상대</button>
+              </div>
+            </div>
+            <div class="ctrl" style="flex:1 1 130px">
+              <span class="ctrl-label">경기 방식</span>
+              <div class="seg" role="group" aria-label="경기 방식">
+                <button type="button" data-act="mode" data-val="singles" aria-pressed="${s.mode === 'singles'}">단식</button>
+                <button type="button" data-act="mode" data-val="doubles" aria-pressed="${s.mode === 'doubles'}">복식</button>
+              </div>
+            </div>
+          </div>
+          <div class="serve-callout">${bdCallout(s)}</div>
+          <p class="serve-note">${bdNote(s)}</p>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn ghost" type="button" data-act="reset" style="padding:9px 14px;font-size:12.5px">0–0으로 되돌리기</button>
+          </div>
+        </div>
+
+        <div class="card rule-card score-rules-card">
+          <h3><span class="k">승점</span> 게임은 몇 점까지?</h3>
+          <div class="pill-row" id="scoreSystem">
+            <button class="pill ${is21 ? 'is-on' : ''}" type="button" data-act="sys" data-val="21" aria-pressed="${is21}">21점제 (지금)</button>
+            <button class="pill ${!is21 ? 'is-on' : ''}" type="button" data-act="sys" data-val="15" aria-pressed="${!is21}">15점제 (2027.1.4~)</button>
+          </div>
+          <ul class="rule-list" id="scoreRules">${rs.html}</ul>
+          <p class="small-note" id="scoreNote">${rs.note}</p>
+        </div>
+      </div>
+
+      <div class="card serve-court-card">
+        <div class="serve-box">
+          <svg id="courtFull" role="img" aria-label="배드민턴 코트 전체 도해. 내 점수에 따라 서브 위치와 대각선 목표 칸을 표시합니다."></svg>
+        </div>
+        <div class="serve-legend">
+          <span><i style="background:${accA(.55)};border:1px solid ${acc}"></i>서브할 칸 / 목표 칸</span>
+          <span><i style="background:rgba(255,255,255,.18)"></i>나머지 코트</span>
+          <span><i style="background:#FFC24A"></i>서브 방향</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rules-grid">
+      <div class="card rule-card">
+        <h3><span class="k">서브</span> 합법적인 서브 4가지</h3>
+        <ul class="rule-list">
+          <li><i class="b"></i><span>셔틀콕 <b>전체가 1.15m 아래</b>에서 맞아야 해요 (허리 높이 규정은 폐지).</span></li>
+          <li><i class="b"></i><span>라켓은 <b>아래에서 위로</b>, 한 번에 앞으로만. 콕의 <b>밑동을 먼저</b> 맞히고 회전을 주면 안 돼요.</span></li>
+          <li><i class="b"></i><span>서버와 리시버 모두 <b>발이 바닥에 붙은 채</b>, 서비스 코트 안에 (선을 밟지 않고) 서야 해요.</span></li>
+          <li><i class="b"></i><span>서브는 <b>대각선 맞은편 서비스 코트</b>에 떨어져야 해요. 네트에 걸렸다가 넘어가 떨어지면 <b>그대로 계속</b>!</span></li>
+        </ul>
+        <p class="small-note">BWF Laws 9.1 · 13.2 · 대회에서는 고정 높이(1.15m) 판정 장비를 씁니다.</p>
+      </div>
+
+      <div class="card rule-card">
+        <h3><span class="k">복식</span> 서브 순서, 이렇게만 기억하세요</h3>
+        <ul class="rule-list">
+          <li><i class="b"></i><span><b>서브하는 팀 점수</b>가 짝수면 오른쪽 칸, 홀수면 왼쪽 칸에 선 사람이 서브해요.</span></li>
+          <li><i class="b"></i><span>서브한 팀이 득점하면 <b>그 서버가 반대 칸으로</b> 옮겨 다시 서브해요 (파트너도 같이 자리 교대).</span></li>
+          <li><i class="b"></i><span>리시브 팀이 득점하면 <b>아무도 자리를 바꾸지 않고</b> 서브권만 가져가요. 새 서버는 그 점수 칸에 서 있던 사람!</span></li>
+          <li><i class="b"></i><span>서브는 <b>한 명당 한 번</b>. 옛날 '두 번째 서버' 규칙은 없어졌어요.</span></li>
+        </ul>
+        <p class="small-note">BWF Laws 11.1 · 11.3 · 11.4. 순서가 꼬였을 때는 셔틀이 죽은 뒤 바로잡고 점수는 그대로 둡니다(12조).</p>
+      </div>
+
+      <div class="card rule-card">
+        <h3><span class="k">주의</span> 2027년 1월 4일부터 규칙이 바뀝니다</h3>
+        <ul class="rule-list">
+          <li><i class="b amber"></i><span><b>15점제(3판 2선승)</b>가 새 기본값이 돼요. 14-14 듀스, 20-20이면 21번째 점.</span></li>
+          <li><i class="b amber"></i><span>인터벌은 <b>8점</b>에서 60초, 3게임 코트 교대도 <b>8점</b>에서.</span></li>
+          <li><i class="b amber"></i><span>지금처럼 <b>21점제로 치는 것도</b> 사전 합의하면 계속 가능해요(동호회·학교).</span></li>
+        </ul>
+        <p class="small-note">2026년 4월 BWF 총회 의결 · 2027년 1월 4일 시행판(V6.0). 이 페이지는 2025년 판(현재 적용)을 기본으로 안내합니다.</p>
+      </div>
+    </div>`;
+  }
+
+  function bdServeAct(s, act, val){
+    switch (act){
+      case 'myPlus': s.my = clamp(s.my + 1, 0, 30); break;
+      case 'myMinus': s.my = clamp(s.my - 1, 0, 30); break;
+      case 'opPlus': s.op = clamp(s.op + 1, 0, 30); break;
+      case 'opMinus': s.op = clamp(s.op - 1, 0, 30); break;
+      case 'who': s.who = val; break;
+      case 'mode': s.mode = val; break;
+      case 'sys': s.sys = val; break;
+      case 'reset': s.my = 0; s.op = 0; s.who = 'us'; break;
+    }
+  }
+
+  function bdDrawFull(s){
+    const svg = $('#courtFull');
+    if (!svg) return;
+    const D = BD, U = 100;
+    const W = D.W * U, L = D.L * U, N = D.NET * U;
+    svg.setAttribute('viewBox', '-78 -92 766 1524');
+    svg.innerHTML = '';
+    const defs = el('defs');
+    defs.innerHTML =
+      '<linearGradient id="floorG2" x1="0" y1="0" x2="0.4" y2="1">' +
+        '<stop offset="0" stop-color="' + cssv('--court-hi') + '"/><stop offset="0.5" stop-color="' + cssv('--court-mid') + '"/><stop offset="1" stop-color="' + cssv('--court-lo') + '"/>' +
+      '</linearGradient>' +
+      '<marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">' +
+        '<path d="M0 0 L10 5 L0 10 z" fill="#FFC24A"/></marker>';
+    svg.appendChild(defs);
+    svg.appendChild(el('rect', {x:0, y:0, width:W, height:L, rx:5, fill:'url(#floorG2)'}));
+    svg.appendChild(el('g', {id:'zonesFull'}));
+
+    const g = el('g', {stroke:'#E8F6EF', 'stroke-width':4, 'stroke-linecap':'square'});
+    const line = (x1, y1, x2, y2) => g.appendChild(el('line', {x1, y1, x2, y2}));
+    line(0, 0, W, 0); line(0, L, W, L);
+    line(0, BD_LONG_Y * U, W, BD_LONG_Y * U); line(0, L - BD_LONG_Y * U, W, L - BD_LONG_Y * U);
+    line(0, BD_SHORT_Y * U, W, BD_SHORT_Y * U); line(0, L - BD_SHORT_Y * U, W, L - BD_SHORT_Y * U);
+    line(0, 0, 0, L); line(W, 0, W, L);
+    line(D.SIDE * U, 0, D.SIDE * U, L); line(W - D.SIDE * U, 0, W - D.SIDE * U, L);
+    line(W / 2, 0, W / 2, BD_SHORT_Y * U); line(W / 2, L - BD_SHORT_Y * U, W / 2, L);
+    svg.appendChild(g);
+
+    const netG = el('g');
+    netG.appendChild(el('rect', {x:-8, y:N - 7, width:W + 16, height:14, fill:'rgba(232,246,239,.32)'}));
+    for (let x = -8; x <= W + 8; x += 16) netG.appendChild(el('line', {x1:x, y1:N - 7, x2:x, y2:N + 7, stroke:'rgba(4,21,15,.32)', 'stroke-width':2}));
+    netG.appendChild(el('rect', {x:-8, y:N - 7, width:W + 16, height:14, fill:'none', stroke:'rgba(232,246,239,.8)', 'stroke-width':2}));
+    svg.appendChild(netG);
+
+    const lab = el('g');
+    lab.appendChild(el('text', {x:W/2, y:-38, 'text-anchor':'middle', 'font-size':27, fill:'rgba(255,255,255,.72)'}, '상대 코트'));
+    lab.appendChild(el('text', {x:W/2, y:L + 70, 'text-anchor':'middle', 'font-size':27, fill:'rgba(255,255,255,.75)'}, '내 코트'));
+    lab.appendChild(el('text', {x:W + 14, y:N + 7, 'text-anchor':'start', 'font-size':22, fill:cssv('--accent')}, '네트'));
+    svg.appendChild(lab);
+    svg.appendChild(el('g', {id:'marksFull'}));
+
+    /* zones */
+    const zones = $('#zonesFull', svg);
+    const S = s.mode === 'singles';
+    const topY0 = S ? 0 : BD_LONG_Y * U;
+    const topH = BD_SHORT_Y * U - topY0;
+    const botY0 = S ? N + D.SHORT * U : L - BD_SHORT_Y * U;
+    const botH = S ? (L - botY0) : (BD_SHORT_Y * U - BD_LONG_Y * U);
+    const halfW = W / 2;
+    zones.appendChild(el('rect', {x:0, y:0, width:W, height:L, fill:'rgba(255,255,255,.03)'}));
+
+    const servingScore = s.who === 'us' ? s.my : s.op;
+    const even = servingScore % 2 === 0;
+    const serverRight = even;
+    let sBox, rBox;
+    if (s.who === 'us'){
+      sBox = {x: serverRight ? halfW : 0, y: botY0, w: halfW, h: botH};
+      rBox = {x: serverRight ? 0 : halfW, y: topY0, w: halfW, h: topH};
+    } else {
+      sBox = {x: serverRight ? 0 : halfW, y: topY0, w: halfW, h: topH};
+      rBox = {x: serverRight ? halfW : 0, y: botY0, w: halfW, h: botH};
+    }
+    zones.appendChild(el('rect', {x:sBox.x, y:sBox.y, width:sBox.w, height:sBox.h, fill:accA(.30), stroke:cssv('--accent'), 'stroke-width':4}));
+    zones.appendChild(el('rect', {x:rBox.x, y:rBox.y, width:rBox.w, height:rBox.h, fill:accA(.14), stroke:accA(.75), 'stroke-width':3, 'stroke-dasharray':'11 7'}));
+
+    zones.appendChild(el('text', {x:sBox.x + sBox.w/2, y:sBox.y + sBox.h/2 - 32, 'text-anchor':'middle', 'font-size':25, fill:cssv('--accent-ink'), 'font-weight':800}, '서버'));
+    zones.appendChild(el('text', {x:rBox.x + rBox.w/2, y:rBox.y + rBox.h/2 - 32, 'text-anchor':'middle', 'font-size':25, fill:'#EAFFD0', 'font-weight':800}, '리시버'));
+
+    const sc = {x:sBox.x + sBox.w/2, y:sBox.y + sBox.h/2};
+    const rc = {x:rBox.x + rBox.w/2, y:rBox.y + rBox.h/2};
+    zones.appendChild(el('circle', {cx:sc.x, cy:sc.y, r:12, fill:'#FFC24A', stroke:'#08251C', 'stroke-width':3}));
+    zones.appendChild(el('circle', {cx:rc.x, cy:rc.y, r:12, fill:cssv('--accent'), stroke:'#08251C', 'stroke-width':3}));
+
+    const dx = rc.x - sc.x, dy = rc.y - sc.y;
+    const len = Math.hypot(dx, dy) || 1;
+    const trim = 22;
+    const ax = sc.x + dx / len * trim, ay = sc.y + dy / len * trim;
+    const bx = rc.x - dx / len * (trim + 6), by = rc.y - dy / len * (trim + 6);
+    const mx = (ax + bx) / 2, my = (ay + by) / 2;
+    const qx = mx + (s.who === 'us' ? 34 : -34), qy = my;
+    zones.appendChild(el('path', {
+      d:'M' + ax + ' ' + ay + ' Q' + qx + ' ' + qy + ' ' + bx + ' ' + by,
+      fill:'none', stroke:'#FFC24A', 'stroke-width':4, 'stroke-linecap':'round',
+      'marker-end':'url(#arrowHead)', 'stroke-dasharray':'14 9', opacity:.95
+    }));
+
+    zones.appendChild(el('text', {x:halfW/2, y:L + 34, 'text-anchor':'middle', 'font-size':21, fill:'rgba(255,255,255,.55)'}, '왼쪽'));
+    zones.appendChild(el('text', {x:halfW*1.5, y:L + 34, 'text-anchor':'middle', 'font-size':21, fill:'rgba(255,255,255,.55)'}, '오른쪽'));
+  }
+
+  SPORTS.badminton = {
+    name:'배드민턴', emoji:'🏸',
+    ruleSource:'BWF Laws of Badminton 2025년 4월 26일 시행판(현재 적용) 및 2027년 1월 4일 시행판(V6.0)의 15점제 변경',
+    court:{
+      U: BD.U,
+      clickBounds:{x0:-0.42, x1:BD.W + 0.42, y0:-0.40, y1:BD.NET + 0.40},
+      title:'코트를 눌러 판정 받기',
+      tag:'상대 코트 쪽 · 탭/클릭',
+      sub:'아래는 <b>네트 건너편 상대 코트</b>예요. 단식/복식, 랠리/서브를 바꾸면 초록 <b>인 구역</b>이 바로 바뀝니다. 같은 자리도 상황에 따라 인과 아웃이 갈리는 게 핵심이에요.',
+      foot:'13.40m × 6.10m · 단식 폭 5.18m · 라인 40mm (실제 비율)',
+      ball:'shuttle',
+      lineTxt:'라인 위 = 인',
+      idle:{headline:'코트 안 아무 곳이나 눌러 보세요', why:'셔틀콕이 떨어진 자리를 누르면 그 자리의 판정과 이유가 바로 나옵니다.'},
+      state:{mode:'singles', sit:'rally', side:'right', pt:null},
+      controls:[
+        {key:'mode', label:'경기 방식', opts:[{v:'singles', t:'단식'}, {v:'doubles', t:'복식'}]},
+        {key:'sit', label:'상황', opts:[{v:'rally', t:'랠리 중'}, {v:'serve', t:'서브할 때'}]},
+        {key:'side', label:'내 서브 칸', opts:[{v:'right', t:'오른쪽'}, {v:'left', t:'왼쪽'}], show: st => st.sit === 'serve'}
+      ],
+      presets:[
+        {xm: BD.W - 0.24, ym: 3.10, t:'사이드 갤러리', s:'양옆 바깥 띠'},
+        {xm: 3.05, ym: 0.38, t:'맨 뒷줄 틈', s:'뒤쪽 좁은 띠'},
+        {xm: 4.35, ym: BD.NET - 0.95, t:'숏 라인 앞', s:'네트 가까이'},
+        {xm: BD.SIDE, ym: 2.60, t:'라인 정중앙', s:'선에 딱 닿게'}
+      ],
+      legend:[
+        {cls:'sw in', t:'지금 인(유효)인 구역'},
+        {cls:'sw out', t:'떨어지면 아웃인 구역'},
+        {cls:'sw', style:'background:#F6FCF9', t:'코트 라인 (선에 닿으면 인)'}
+      ],
+      refTitle:'네 가지 조합 비교',
+      refHead:['상황', '옆 경계', '뒤 경계'],
+      refRows:[
+        {key:'singles-rally', cells:['단식 랠리', '안쪽 선', '맨 뒷줄']},
+        {key:'singles-serve', cells:['단식 서브', '안쪽 선', '맨 뒷줄']},
+        {key:'doubles-rally', cells:['복식 랠리', '바깥 선', '맨 뒷줄']},
+        {key:'doubles-serve', cells:['복식 서브', '바깥 선', '롱 서비스 라인']}
+      ],
+      refKey: st => st.mode + '-' + st.sit,
+      sideNote:'서브는 여기에 <b>앞 경계(숏 서비스 라인)</b>와 <b>대각선 칸</b> 조건이 하나 더 붙어요.',
+      build: bdBuild,
+      zones: bdZones,
+      judge: bdJudge,
+      criteria(st){
+        const key = st.mode + '-' + st.sit;
+        const extra = st.sit === 'serve'
+          ? ' <i class="dot"></i> <b>대각선</b> ' + (st.side === 'right' ? '(화면 왼쪽 칸)' : '(화면 오른쪽 칸)')
+          : '';
+        return BD_CRITERIA[key] + extra;
+      },
+      labelOf(st){
+        const m = st.mode === 'singles' ? '단식' : '복식';
+        const s = st.sit === 'rally' ? '랠리' : ('서브 · ' + (st.side === 'right' ? '오른쪽' : '왼쪽') + '에서');
+        return m + ' · ' + s;
+      },
+      posTxt(st, xm, ym){
+        return '네트에서 ' + n1(BD.NET - ym) + 'm · 왼쪽 라인에서 ' + n1(xm) + 'm';
+      }
+    },
+    serve:{
+      title:'점수에 따라 서브 자리가 바뀝니다',
+      tag:'짝수 = 오른쪽 / 홀수 = 왼쪽',
+      sub:'점수를 올려 보세요. <b>서브하는 쪽 점수</b>가 짝수면 오른쪽, 홀수면 왼쪽 칸에서 <b>대각선 맞은편</b>으로 서브해요. 화살표 끝이 목표 칸입니다.',
+      state:{my:0, op:0, who:'us', mode:'singles', sys:'21'},
+      html(){ return bdServeHtml(this.state); },
+      draw(){ bdDrawFull(this.state); },
+      act(act, val){ bdServeAct(this.state, act, val); }
+    },
+    quiz:{
+      title:'체육관에서 제일 많이 싸우는 5문제',
+      sub:'입문자끼리 가장 자주 부딪히는 상황만 모았어요. 틀려도 괜찮습니다. 해설에 근거 조항까지 붙여 두었어요.',
+      state:{i:0, score:0, answered:false},
+      items:[
+        {
+          q:'셔틀콕이 경계선 위에 콕 닿아 떨어졌어요. 인일까요, 아웃일까요?',
+          sub:'가장 자주 싸우는 1번 상황',
+          opts:[
+            {t:'인 — 선에 조금이라도 닿으면 인', ok:true},
+            {t:'아웃 — 선을 넘어가야 인', ok:false},
+            {t:'심판이 봐서 애매하면 다시 함(렛)', ok:false}
+          ],
+          why:'모든 라인은 그 선이 정하는 구역에 속해요. 셔틀콕 밑동이 선에 닿으면 그 구역 안에 떨어진 것으로 봅니다. "선은 인"이 원칙이에요.',
+          law:'BWF Laws 1.3'
+        },
+        {
+          q:'서브한 셔틀콕이 네트 윗줄에 걸렸다가 넘어가서 상대 서비스 코트에 떨어졌어요.',
+          sub:'네트에 닿았으니 반칙일까요?',
+          opts:[
+            {t:'폴트 — 네트에 닿았으니 실점', ok:false},
+            {t:'렛 — 다시 서브', ok:false},
+            {t:'그대로 계속 — 넘어가서 서비스 코트에 떨어졌으면 정상 서브', ok:true}
+          ],
+          why:'네트에 닿았다는 것만으로는 폴트가 아니에요. 셔틀콕이 네트 위에 걸려 멈춰 있거나, 넘어간 뒤 네트에 걸려 버리면 폴트예요. 넘어가서 서비스 코트에 떨어졌다면 그대로 경기를 이어 갑니다.',
+          law:'BWF Laws 9.1 · 13.2'
+        },
+        {
+          q:'복식 서브가 상대 코트의 맨 뒷줄 바로 앞, 뒤쪽 좁은 띠에 떨어졌어요.',
+          sub:'같은 자리인데 랠리에서는 인이에요',
+          opts:[
+            {t:'인 — 코트 안에 떨어졌으니까', ok:false},
+            {t:'아웃 — 복식 서브는 복식 롱 서비스 라인까지만', ok:true},
+            {t:'인 — 다만 상대가 다시 서브해야 함', ok:false}
+          ],
+          why:'복식 서브의 뒤 경계는 맨 뒷줄이 아니라 그보다 76cm 앞의 복식 롱 서비스 라인이에요. 그 띠는 서브일 때만 아웃이고, 서브를 받아넘긴 뒤 랠리에서는 맨 뒷줄까지 인이 됩니다.',
+          law:'BWF Laws 9.1 · 11.1.6 · 도해 A'
+        },
+        {
+          q:'한 번의 랠리에서 같은 선수가 셔틀콕을 연달아 두 번 맞혔어요.',
+          sub:'라켓에 두 번 닿은 경우',
+          opts:[
+            {t:'폴트 — 같은 선수가 두 번 연속 치면 안 됨', ok:true},
+            {t:'괜찮음 — 한 번의 스윙이면 상관없음', ok:false},
+            {t:'렛 — 다시 함', ok:false}
+          ],
+          why:'같은 선수가 셔틀콕을 연속으로 두 번 치면 폴트예요. 다만 한 번의 스트로크에서 라켓 헤드와 스트링에 함께 맞은 경우는 폴트가 아니에요.',
+          law:'BWF Laws 13.3.7'
+        },
+        {
+          q:'셔틀콕이 아직 살아 있는데(랠리 중) 내 몸이 네트에 닿았어요.',
+          sub:'공은 넘어갔지만 몸이 닿았다면',
+          opts:[
+            {t:'폴트 — 랠리 중 네트·네트 기둥에 몸이나 라켓이 닿으면 실점', ok:true},
+            {t:'괜찮음 — 공만 넘어가면 됨', ok:false},
+            {t:'라켓만 닿았으면 괜찮고 몸이 닿으면 폴트', ok:false}
+          ],
+          why:'경기 중(셔틀콕이 살아 있을 때) 선수의 라켓·몸·복장이 네트나 그 지지대에 닿으면 폴트예요. 반대로 셔틀콕이 이미 바닥에 떨어져 죽은 뒤에 네트에 닿는 것은 폴트가 아닙니다.',
+          law:'BWF Laws 13.4.1'
+        }
+      ]
+    }
+  };
+
+  function init(){
+    svgHalf.addEventListener('click', onCourtClick);
+    activateTab('court');
+    activateSport('badminton');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
